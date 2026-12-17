@@ -1,6 +1,6 @@
 {
   "name": "nivo-assets-electron",
-  "version": "3.0.13",
+  "version": "3.0.14",
   "private": true,
   "type": "module",
   "main": "./out/main/index.js",
@@ -17,11 +17,6 @@
   "build": {
     "appId": "Nivo.Assets.Electron",
     "productName": "Nivo Assets",
-    "electronDownload": {
-      "checksums": {
-        "electron-v35.7.5-win32-x64.zip": "b87b2d6167845ece1d373eb37f5ce49868a07ec90203de44b6bd415d6c673c6d"
-      }
-    },
     "artifactName": "NivoAssets_v${version}_Setup.${ext}",
     "directories": {
       "output": "release"
@@ -76,9 +71,9 @@
     }
   },
   "dependencies": {
-    "@vitejs/plugin-react": "^4.4.1",
+    "@vitejs/plugin-react": "6.3.1",
     "archiver": "^8.0.0",
-    "brace-expansion": "5.0.7",
+    "brace-expansion": "5.1.5",
     "electron-store": "^10.0.1",
     "lucide-react": "^0.468.0",
     "masonic": "^4.0.0",
@@ -92,13 +87,20 @@
     "@types/react": "^18.3.18",
     "@types/react-dom": "^18.3.5",
     "@types/yauzl": "^3.4.0",
-    "electron": "35.7.5",
-    "electron-builder": "^26.15.3",
-    "electron-vite": "^3.0.0",
-    "fast-uri": "3.1.4",
+    "electron": "45.8.0",
+    "electron-builder": "26.18.0",
+    "electron-vite": "6.0.0",
+    "fast-uri": "3.1.9",
     "typescript": "^5.7.2",
-    "vite": "^6.0.5",
-    "vitest": "^2.1.8"
+    "vite": "8.4.4",
+    "vitest": "5.1.2"
   },
-  "license": "AGPL-3.0-only"
+  "license": "AGPL-3.0-only",
+  "overrides": {
+    "tar@^7": "8.1.9",
+    "minimatch@^9": "11.0.13",
+    "minimatch@^10": "11.0.13",
+    "semver@^6": "7.8.6",
+    "semver@^7": "7.8.6"
+  }
 }

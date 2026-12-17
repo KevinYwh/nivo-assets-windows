@@ -39,11 +39,13 @@
 
 Adobe 工作流需要单独安装对应的桌面应用。可选 AI 功能会把所选内容发送给外部服务商，可能产生费用，请先用示例数据验证。浏览器收藏功能维护中。
 
-## 从源码构建 · 3.0.13
+[Windows 安装包](https://github.com/KevinYwh/nivo-assets-windows/releases/latest) · [更新说明](docs/releases/v3.0.14.md)
 
-> **依赖告警**　此版本 npm audit 报告 34 项告警，其中 5 项严重、11 项高危。请先在隔离环境中审查依赖，避免打开不可信文件。
+## 从源码构建 · 3.0.14
 
-使用 Windows x64、Node.js 22 和 npm、Python 3.12、.NET Framework C# 编译器。在仓库根目录打开 PowerShell。
+> **依赖告警**　此版本 npm audit 报告 10 项中危告警，涉及打包工具链，无严重或高危告警。请先在隔离环境中审查依赖，避免打开不可信文件。
+
+使用 Windows x64、Node.js 24 和 npm、Python 3.12、.NET Framework C# 编译器。在仓库根目录打开 PowerShell。
 
 ~~~powershell
 py -3.12 -m venv .venv

@@ -39,11 +39,13 @@ Find the source artwork, switch between product variants, and export localized i
 
 Adobe workflows require the corresponding desktop applications. Optional AI features send selected content to an external provider and may incur charges. Use sample data first. Browser collection is under maintenance.
 
-## Build from source · 3.0.13
+[Windows installer](https://github.com/KevinYwh/nivo-assets-windows/releases/latest) · [Release notes](docs/releases/v3.0.14.md)
 
-> **Dependency warning** — npm audit reported 34 findings, including 5 critical and 11 high, in this snapshot. Review dependencies in an isolated environment before building. Avoid untrusted files.
+## Build from source · 3.0.14
 
-Use Windows x64, Node.js 22 with npm, Python 3.12 and the .NET Framework C# compiler. Run in PowerShell from the repository root.
+> **Dependency warning** — npm audit reported 10 moderate findings in the packaging toolchain and no high or critical findings, in this snapshot. Review dependencies in an isolated environment before building. Avoid untrusted files.
+
+Use Windows x64, Node.js 24 with npm, Python 3.12 and the .NET Framework C# compiler. Run in PowerShell from the repository root.
 
 ~~~powershell
 py -3.12 -m venv .venv
