@@ -1,0 +1,32 @@
+{
+  "manifest_version": 3,
+  "name": "Nivo Assets 图片收藏",
+  "version": "2.0.5",
+  "description": "从 Chrome 或 Edge 将网页图片收藏到本机 Nivo Assets 素材库。",
+  "permissions": [
+    "nativeMessaging",
+    "contextMenus",
+    "storage",
+    "activeTab",
+    "scripting"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": ["shortcut.js", "content-script.js"],
+      "run_at": "document_start",
+      "all_frames": true
+    }
+  ],
+  "action": {
+    "default_title": "Nivo Assets 图片收藏",
+    "default_popup": "popup.html"
+  },
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAvN+VmGWtgz1mAhGcTj1Rtql1uMNrjpTnllQWkvfYmhYUNpy+O8COkN6/nip2mX7tbuyNYqYHRA2OuZZ2rVmPZr/UEA5cgROczEJA8lzCe55KvNZfWRP2a4ENzfFYmIC1V/eK6svPSCxaARYKYjketQ6xgwCW4nlG2ojGIhA00cHQRbkspVuzSdrTnR5Z3dgbm639F6L5hcA/CxtTdtpblGHWzHftWcgIq5s+yjxu3lgL4tdDVK9V85kObXoA8fIPTY/GRmYx62TlsdQ/R7mU1TAeiaLDbxTERcchWu0m+flhgFq1ZzlXtS+Nf+TV36hS5JngxfLQX/f4cGsdIIGiCwIDAQAB"
+}

@@ -1,0 +1,3287 @@
+/* Nivo Suite Foundation 0.1.0
+ * Shared component contract for Nivo desktop products.
+ * Product theme: Nivo Assets / Assets Indigo.
+ */
+:root,
+:root[data-theme="light"] {
+  --suite-accent: #5b6cff;
+  --suite-accent-hover: #4e5de0;
+  --suite-accent-text: #ffffff;
+  --suite-accent-soft: rgb(91 108 255 / 9%);
+  --suite-accent-border: rgb(91 108 255 / 30%);
+  --suite-focus: rgb(91 108 255 / 18%);
+  --suite-environment-glow: rgb(111 145 176 / 8%);
+  --suite-material-fill: rgb(255 255 255 / 58%);
+  --suite-material-edge: rgb(255 255 255 / 74%);
+  --suite-material-highlight: rgb(255 255 255 / 88%);
+  --suite-selection-glow: rgb(91 108 255 / 13%);
+}
+
+:root[data-theme="dark"] {
+  --suite-accent: #8390ff;
+  --suite-accent-hover: #96a1ff;
+  --suite-accent-text: #101218;
+  --suite-accent-soft: rgb(131 144 255 / 11%);
+  --suite-accent-border: rgb(131 144 255 / 32%);
+  --suite-focus: rgb(131 144 255 / 21%);
+  --suite-environment-glow: rgb(178 207 201 / 5.5%);
+  --suite-material-fill: rgb(32 35 37 / 52%);
+  --suite-material-edge: rgb(223 239 235 / 24%);
+  --suite-material-highlight: rgb(242 251 247 / 18%);
+  --suite-selection-glow: rgb(180 216 207 / 17%);
+}
+
+:root {
+  --suite-font-sans: "Segoe UI Variable Text", "Segoe UI", "Microsoft YaHei UI", sans-serif;
+  --suite-type-meta: 11px;
+  --suite-type-secondary: 12px;
+  --suite-type-body: 13px;
+  --suite-type-strong: 14px;
+  --suite-type-title: 16px;
+  --suite-weight-regular: 400;
+  --suite-weight-medium: 400;
+  --suite-weight-semibold: 400;
+  --suite-control-compact: 30px;
+  --suite-control-default: 34px;
+  --suite-radius-control: 9px;
+  --suite-radius-menu: 12px;
+  --suite-radius-dialog: 16px;
+  --suite-radius-panel: 12px;
+  --suite-row-default: 36px;
+  --suite-panel-header: 48px;
+  --suite-titlebar-height: 40px;
+  --suite-titlebar-icon: 20px;
+  --suite-caption-button-width: 44px;
+  --suite-motion-fast: 100ms;
+  --suite-motion-default: 160ms;
+  --suite-ease: cubic-bezier(.2, 0, 0, 1);
+  --suite-material-blur: 20px;
+  --suite-glow-soft: 24px;
+
+  /* Compatibility bridge for the existing Assets token names. */
+  --nivo-accent: var(--suite-accent);
+  --nivo-accent-highlight: var(--suite-accent-hover);
+  --nivo-accent-text: var(--suite-accent-text);
+  --nivo-focus: var(--suite-focus);
+  --accent: var(--suite-accent);
+  --accent-soft: var(--suite-accent-soft);
+  --accent-border: var(--suite-accent-border);
+  --type-micro: var(--suite-type-meta);
+  --type-caption: var(--suite-type-secondary);
+  --type-control: var(--suite-type-body);
+  --type-body: var(--suite-type-body);
+  --type-title: var(--suite-type-strong);
+  --type-dialog-title: var(--suite-type-title);
+}
+
+body,
+button,
+input,
+select,
+textarea {
+  font-family: var(--suite-font-sans);
+}
+
+.app-shell {
+  font-size: var(--suite-type-body);
+  font-weight: var(--suite-weight-regular);
+  line-height: 1.5;
+}
+
+button,
+input,
+select,
+textarea,
+.nivo-select-trigger,
+.nivo-select-menu button,
+.nivo-context-menu button {
+  font-size: var(--suite-type-body) !important;
+  line-height: 1.35;
+}
+
+.app-shell small,
+.detail-panel dt,
+.detail-panel dd,
+.section-title span,
+.nav-rail > button > span:not(.nivo-icon),
+.nav-rail .rail-tool > span:not(.nivo-icon) {
+  font-size: var(--suite-type-secondary) !important;
+  line-height: 1.45;
+}
+
+.nav-rail .rail-meter span,
+.asset-caption small,
+.dialog-title small,
+kbd {
+  font-size: var(--suite-type-meta) !important;
+  line-height: 1.35;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+  outline: 0 !important;
+  box-shadow: 0 0 0 1px var(--suite-accent), 0 0 0 3px var(--suite-focus) !important;
+}
+
+.topbar {
+  border-bottom-color: transparent !important;
+  background: color-mix(in srgb, var(--window) 72%, transparent) !important;
+  box-shadow: none !important;
+  backdrop-filter: blur(var(--suite-material-blur)) saturate(1.18);
+}
+
+.topbar .brand strong {
+  font-size: var(--suite-type-body) !important;
+  font-weight: 400 !important;
+}
+
+button,
+select,
+.nivo-select-trigger {
+  min-height: var(--suite-control-default);
+  border-radius: var(--suite-radius-control);
+  transition: color var(--suite-motion-fast) var(--suite-ease), border-color var(--suite-motion-fast) var(--suite-ease), background-color var(--suite-motion-fast) var(--suite-ease), transform 80ms var(--suite-ease);
+}
+
+button.primary {
+  color: var(--suite-accent-text) !important;
+  border-color: var(--suite-accent) !important;
+  background: var(--suite-accent) !important;
+}
+
+button.primary:hover:not(:disabled) {
+  color: var(--suite-accent-text) !important;
+  border-color: var(--suite-accent-hover) !important;
+  background: var(--suite-accent-hover) !important;
+}
+
+.icon-button:hover:not(:disabled),
+.icon-button.ghost:hover:not(:disabled) {
+  color: var(--nivo-text-1) !important;
+  background: var(--suite-accent-soft) !important;
+}
+
+input,
+textarea,
+.searchbox,
+.nivo-select-trigger {
+  min-height: var(--suite-control-default);
+  border-radius: var(--suite-radius-control) !important;
+}
+
+.searchbox:focus-within,
+.nivo-select.open .nivo-select-trigger {
+  border-color: var(--suite-accent) !important;
+  box-shadow: 0 0 0 2px var(--suite-focus) !important;
+}
+
+.nivo-select-menu,
+.nivo-context-menu,
+.context-menu {
+  padding: 6px !important;
+  border-color: var(--nivo-border) !important;
+  border-radius: var(--suite-radius-menu) !important;
+  background: var(--nivo-material-strong) !important;
+  box-shadow: 0 16px 44px color-mix(in srgb, var(--nivo-shadow) 76%, transparent) !important;
+  backdrop-filter: blur(20px) saturate(1.12);
+}
+
+.nivo-select-menu button,
+.nivo-context-menu button,
+.context-menu button {
+  min-height: var(--suite-control-default) !important;
+  border-radius: 7px !important;
+}
+
+.nivo-select-menu button:hover,
+.nivo-select-menu button.highlighted,
+.nivo-context-menu button:hover,
+.context-menu button:hover {
+  background: var(--suite-accent-soft) !important;
+}
+
+.app-dialog,
+.update-download-dialog {
+  border-color: var(--nivo-border) !important;
+  border-radius: var(--suite-radius-dialog) !important;
+  background: var(--nivo-material-strong) !important;
+  box-shadow: inset 0 1px 0 var(--nivo-material-highlight), 0 24px 72px color-mix(in srgb, var(--nivo-shadow) 88%, transparent) !important;
+}
+
+.dialog-title strong,
+.dialog-title h2 {
+  font-size: var(--suite-type-title) !important;
+  font-weight: 400 !important;
+}
+
+.detail-panel {
+  border-left-color: transparent !important;
+  background:
+    radial-gradient(92% 38% at 0 16%, var(--suite-environment-glow), transparent 74%),
+    color-mix(in srgb, var(--window) 56%, transparent) !important;
+  box-shadow: -30px 0 68px color-mix(in srgb, var(--nivo-shadow) 13%, transparent);
+}
+
+.asset-card {
+  border-radius: 10px !important;
+  transition: border-color var(--suite-motion-fast) var(--suite-ease), box-shadow var(--suite-motion-default) var(--suite-ease);
+}
+
+.asset-card.selected {
+  border-color: var(--suite-accent) !important;
+  box-shadow: 0 0 0 2px var(--suite-accent-soft) !important;
+}
+
+.empty-state strong,
+.language-empty strong,
+.auto-tag-empty strong {
+  font-size: var(--suite-type-strong) !important;
+  font-weight: 400 !important;
+}
+
+.empty-state > span,
+.language-empty > span,
+.auto-tag-empty > span {
+  font-size: var(--suite-type-body) !important;
+  line-height: 1.55;
+}
+
+/* Pass 2: navigation, asset cards, inspector rows and dialog structure. */
+.nav-rail > button,
+.nav-rail .rail-tool {
+  border-radius: 10px !important;
+}
+
+.nav-rail > button.active {
+  border-color: color-mix(in srgb, var(--suite-material-edge) 76%, transparent) !important;
+  color: var(--nivo-text-1) !important;
+  background: color-mix(in srgb, var(--suite-selection-glow) 70%, transparent) !important;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--suite-material-edge) 64%, transparent), 0 0 var(--suite-glow-soft) var(--suite-selection-glow) !important;
+}
+
+.nav-rail > button.active::before {
+  content: none !important;
+}
+
+.library-control-panel {
+  padding: 12px 10px 10px !important;
+}
+
+.library-panel-section > span,
+.library-panel-section label {
+  color: var(--nivo-text-3) !important;
+  font-size: var(--suite-type-secondary) !important;
+  font-weight: 400 !important;
+  letter-spacing: .02em !important;
+}
+
+.category-list {
+  gap: 3px !important;
+}
+
+.category-row {
+  min-height: var(--suite-row-default) !important;
+  border-radius: 8px !important;
+  font-size: var(--suite-type-body) !important;
+}
+
+.category-row.active {
+  border-color: color-mix(in srgb, var(--suite-material-edge) 70%, transparent) !important;
+  color: var(--nivo-text-1) !important;
+  background: color-mix(in srgb, var(--suite-selection-glow) 66%, transparent) !important;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--suite-material-edge) 58%, transparent), 0 0 var(--suite-glow-soft) var(--suite-selection-glow) !important;
+}
+
+.library-board .pool-heading,
+.detail-heading {
+  min-height: var(--suite-panel-header) !important;
+}
+
+.asset-card {
+  border-radius: var(--suite-radius-panel) !important;
+  border-color: transparent !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.asset-card:hover {
+  border-color: color-mix(in srgb, var(--suite-material-edge) 54%, transparent) !important;
+  box-shadow: 0 8px 26px color-mix(in srgb, var(--nivo-shadow) 32%, transparent) !important;
+  transform: none;
+}
+
+.asset-card.selected {
+  border-color: var(--suite-material-edge) !important;
+  background: color-mix(in srgb, var(--suite-selection-glow) 42%, transparent) !important;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--suite-material-edge) 74%, transparent), 0 0 var(--suite-glow-soft) var(--suite-selection-glow) !important;
+}
+
+.asset-caption {
+  min-height: var(--suite-control-default) !important;
+  height: auto !important;
+  padding: 7px 9px !important;
+  gap: 7px;
+  background: transparent !important;
+}
+
+.asset-caption > span {
+  min-width: 0;
+  overflow: hidden;
+  font-size: var(--suite-type-body) !important;
+  font-weight: 400 !important;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.detail-preview {
+  border-radius: var(--suite-radius-panel) !important;
+}
+
+.detail-panel dl {
+  border-top: 0 !important;
+}
+
+.detail-panel dl div {
+  min-height: var(--suite-row-default) !important;
+  grid-template-columns: 78px minmax(0, 1fr);
+  align-items: start;
+  gap: 10px;
+  padding: 8px 0 !important;
+}
+
+.detail-panel dt {
+  color: var(--nivo-text-3) !important;
+  font-size: var(--suite-type-secondary) !important;
+}
+
+.detail-panel dd {
+  color: var(--nivo-text-1) !important;
+  font-size: var(--suite-type-body) !important;
+  font-weight: 400;
+  overflow-wrap: anywhere;
+}
+
+/* Borderless Atmosphere v2: continuous library surface and local glass controls. */
+.app-shell {
+  background:
+    radial-gradient(68% 78% at 13% 2%, var(--suite-environment-glow), transparent 64%),
+    radial-gradient(46% 62% at 97% 94%, color-mix(in srgb, var(--suite-environment-glow) 54%, transparent), transparent 72%),
+    var(--window) !important;
+}
+
+.nav-rail,
+.library-control-panel,
+.sidebar,
+.library-board,
+.pool,
+.workspace,
+.main-workspace {
+  border-color: transparent !important;
+  background: transparent !important;
+}
+
+.searchbox,
+.app-search,
+.pool-format-filter,
+.format-filter {
+  border-color: var(--suite-material-edge) !important;
+  background:
+    linear-gradient(135deg, var(--suite-material-highlight), transparent 46%),
+    var(--suite-material-fill) !important;
+  box-shadow: inset 0 1px 0 var(--suite-material-highlight), 0 8px 28px color-mix(in srgb, var(--nivo-shadow) 46%, transparent) !important;
+  backdrop-filter: blur(var(--suite-material-blur)) saturate(1.2);
+  -webkit-backdrop-filter: blur(var(--suite-material-blur)) saturate(1.2);
+}
+
+.pool-format-filter button,
+.format-filter button {
+  border-color: transparent !important;
+  background: transparent !important;
+}
+
+.pool-format-filter button.active,
+.format-filter button.active {
+  color: var(--nivo-text-1) !important;
+  background: color-mix(in srgb, var(--suite-selection-glow) 62%, transparent) !important;
+  box-shadow: 0 0 var(--suite-glow-soft) var(--suite-selection-glow) !important;
+}
+
+.statusbar,
+.status-bar {
+  border-top-color: transparent !important;
+  background: color-mix(in srgb, var(--window) 58%, transparent) !important;
+}
+
+.detail-empty,
+.empty-state,
+.language-empty,
+.auto-tag-empty,
+.rules-empty {
+  max-width: 420px;
+  margin-inline: auto;
+  padding: 24px;
+  text-align: center;
+}
+
+/* Borderless Atmosphere v3: the library is one continuous workspace.
+ * Glass belongs to local controls and selection states, never to page-sized boxes.
+ */
+.ornament-layer {
+  display: none !important;
+}
+
+.topbar {
+  height: var(--suite-titlebar-height) !important;
+  flex-basis: var(--suite-titlebar-height) !important;
+  position: relative !important;
+  padding: 0 calc(var(--suite-caption-button-width) * 4) 0 14px !important;
+  border: 0 !important;
+  -webkit-app-region: drag;
+}
+
+.topbar .brand {
+  height: var(--suite-titlebar-height) !important;
+  gap: 8px !important;
+}
+
+.topbar .brand img {
+  width: var(--suite-titlebar-icon) !important;
+  height: var(--suite-titlebar-icon) !important;
+  flex: 0 0 var(--suite-titlebar-icon) !important;
+  border-radius: 0 !important;
+  object-fit: contain !important;
+}
+
+.topbar .brand strong {
+  color: var(--nivo-text-1) !important;
+  font-size: var(--suite-type-body) !important;
+  font-weight: 400 !important;
+  line-height: 1 !important;
+}
+
+.topbar-controls {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  right: 0;
+  height: var(--suite-titlebar-height);
+  display: flex;
+  align-items: stretch;
+  -webkit-app-region: no-drag;
+}
+
+.topbar-controls > button {
+  width: var(--suite-caption-button-width) !important;
+  min-width: var(--suite-caption-button-width) !important;
+  height: var(--suite-titlebar-height) !important;
+  min-height: var(--suite-titlebar-height) !important;
+  padding: 0 !important;
+  display: grid;
+  place-items: center;
+  color: var(--nivo-text-2) !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  cursor: default;
+}
+
+.topbar-controls > button:hover,
+.topbar-controls > button:focus-visible {
+  color: var(--nivo-text-1) !important;
+  background: color-mix(in srgb, var(--nivo-text-1) 8%, transparent) !important;
+}
+
+.topbar-controls > button:active {
+  background: color-mix(in srgb, var(--nivo-text-1) 13%, transparent) !important;
+  transform: none !important;
+}
+
+.topbar-controls > .topbar-pin.active {
+  color: var(--suite-accent) !important;
+  background: var(--suite-accent-soft) !important;
+}
+
+.topbar-controls > .topbar-close:hover,
+.topbar-controls > .topbar-close:focus-visible {
+  color: #fff !important;
+  background: #c42b1c !important;
+}
+
+.topbar-controls > .topbar-close:active {
+  color: #fff !important;
+  background: #a92016 !important;
+}
+
+.app-body {
+  min-height: 0 !important;
+  grid-template-columns: 76px minmax(0, 1fr) !important;
+  gap: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+}
+
+.nav-rail {
+  gap: 5px !important;
+  padding: 10px 8px 12px !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+}
+
+.nav-rail::before,
+.nav-rail::after,
+.workbench::before,
+.workbench::after,
+.library-board::before,
+.library-board::after,
+.library-control-panel::before,
+.library-control-panel::after {
+  display: none !important;
+  content: none !important;
+}
+
+.nav-rail > button,
+.nav-rail .rail-tool {
+  width: 60px !important;
+  min-width: 60px !important;
+  min-height: 52px !important;
+  border: 1px solid transparent !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.nav-rail > button:hover:not(:disabled),
+.nav-rail .rail-tool:hover:not(:disabled) {
+  border-color: color-mix(in srgb, var(--suite-material-edge) 58%, transparent) !important;
+  background: color-mix(in srgb, var(--suite-material-fill) 62%, transparent) !important;
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--suite-material-highlight) 70%, transparent) !important;
+}
+
+.nav-rail > button.active {
+  border-color: color-mix(in srgb, var(--suite-material-edge) 74%, transparent) !important;
+  background:
+    linear-gradient(145deg, color-mix(in srgb, var(--suite-material-highlight) 68%, transparent), transparent 55%),
+    color-mix(in srgb, var(--suite-selection-glow) 72%, transparent) !important;
+  box-shadow: inset 0 1px 0 var(--suite-material-highlight), 0 0 26px var(--suite-selection-glow) !important;
+  backdrop-filter: blur(16px) saturate(1.16);
+}
+
+.nav-rail .rail-divider {
+  width: 30px !important;
+  margin: 3px auto !important;
+  border-color: color-mix(in srgb, var(--nivo-border) 58%, transparent) !important;
+}
+
+.nav-rail .rail-meter {
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.workbench,
+.workbench:has(.library-board) {
+  min-width: 0 !important;
+  min-height: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+}
+
+.workbench > .commandbar {
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.library-board {
+  min-height: 0 !important;
+  grid-template-columns: 218px minmax(420px, 1fr) 292px !important;
+  gap: 24px !important;
+  padding: 10px 18px 8px 6px !important;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.library-control-panel,
+.library-board .asset-pool,
+.library-board .detail-panel {
+  min-width: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+}
+
+.library-control-panel {
+  padding: 4px 4px 10px 8px !important;
+}
+
+.library-board .asset-pool {
+  padding: 0 !important;
+}
+
+.library-board .pool-heading {
+  min-height: 50px !important;
+  margin: 0 0 8px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+}
+
+.searchbox,
+.app-search {
+  border: 1px solid var(--suite-material-edge) !important;
+  border-radius: 999px !important;
+  background:
+    linear-gradient(145deg, var(--suite-material-highlight), transparent 52%),
+    var(--suite-material-fill) !important;
+  box-shadow: inset 0 1px 0 var(--suite-material-highlight), 0 8px 26px color-mix(in srgb, var(--nivo-shadow) 28%, transparent) !important;
+  backdrop-filter: blur(var(--suite-material-blur)) saturate(1.16);
+}
+
+.pool-heading button,
+.filter-actions button,
+.library-flow-actions button {
+  border-color: color-mix(in srgb, var(--suite-material-edge) 62%, transparent) !important;
+  border-radius: 999px !important;
+  background: color-mix(in srgb, var(--suite-material-fill) 58%, transparent) !important;
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--suite-material-highlight) 70%, transparent) !important;
+}
+
+.pool-heading button:hover:not(:disabled),
+.filter-actions button:hover:not(:disabled),
+.library-flow-actions button:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--suite-selection-glow) 58%, var(--suite-material-fill)) !important;
+}
+
+.pool-format-filter,
+.format-filter {
+  height: 40px !important;
+  min-height: 40px !important;
+  gap: 7px !important;
+  margin: 0 0 12px !important;
+  padding: 3px !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+}
+
+.pool-format-filter button,
+.format-filter button {
+  height: 34px !important;
+  min-height: 34px !important;
+  border: 1px solid transparent !important;
+  border-radius: 999px !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.pool-format-filter button:hover:not(:disabled),
+.format-filter button:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--suite-material-fill) 54%, transparent) !important;
+}
+
+.pool-format-filter button.active,
+.format-filter button.active {
+  border-color: color-mix(in srgb, var(--suite-material-edge) 72%, transparent) !important;
+  color: var(--nivo-text-1) !important;
+  background:
+    linear-gradient(145deg, color-mix(in srgb, var(--suite-material-highlight) 68%, transparent), transparent 58%),
+    color-mix(in srgb, var(--suite-selection-glow) 64%, transparent) !important;
+  box-shadow: inset 0 1px 0 var(--suite-material-highlight), 0 0 22px var(--suite-selection-glow) !important;
+  backdrop-filter: blur(14px) saturate(1.14);
+}
+
+.category-row {
+  border: 1px solid transparent !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.category-row:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--suite-material-fill) 46%, transparent) !important;
+}
+
+.category-row.active {
+  border-color: color-mix(in srgb, var(--suite-material-edge) 70%, transparent) !important;
+  background:
+    linear-gradient(145deg, color-mix(in srgb, var(--suite-material-highlight) 64%, transparent), transparent 58%),
+    color-mix(in srgb, var(--suite-selection-glow) 62%, transparent) !important;
+  box-shadow: inset 0 1px 0 var(--suite-material-highlight), 0 0 24px var(--suite-selection-glow) !important;
+  backdrop-filter: blur(14px) saturate(1.14);
+}
+
+.asset-card {
+  overflow: visible !important;
+  border: 0 !important;
+  border-radius: 14px !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.asset-card:hover,
+.asset-card.selected {
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.asset-card .asset-visual {
+  overflow: hidden !important;
+  border: 1px solid color-mix(in srgb, var(--nivo-border) 62%, transparent) !important;
+  border-radius: 14px !important;
+  background: color-mix(in srgb, var(--nivo-surface-2) 58%, transparent) !important;
+  box-shadow: 0 8px 24px color-mix(in srgb, var(--nivo-shadow) 18%, transparent) !important;
+  transition: border-color var(--suite-motion-fast) var(--suite-ease), box-shadow var(--suite-motion-default) var(--suite-ease), transform var(--suite-motion-default) var(--suite-ease);
+}
+
+.asset-card:hover .asset-visual {
+  border-color: color-mix(in srgb, var(--suite-material-edge) 82%, var(--nivo-border)) !important;
+  box-shadow: 0 12px 30px color-mix(in srgb, var(--nivo-shadow) 28%, transparent) !important;
+  transform: translateY(-1px);
+}
+
+.asset-card.selected .asset-visual {
+  border-color: color-mix(in srgb, var(--suite-material-edge) 84%, var(--suite-accent)) !important;
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--suite-accent) 46%, transparent), 0 0 28px var(--suite-selection-glow) !important;
+}
+
+.asset-caption {
+  min-height: 36px !important;
+  padding: 7px 8px 2px !important;
+  border: 0 !important;
+  background: transparent !important;
+}
+
+.asset-caption small {
+  border-radius: 999px !important;
+  background: color-mix(in srgb, var(--suite-material-fill) 54%, transparent) !important;
+}
+
+.library-board .detail-panel {
+  padding: 12px 6px 12px 10px !important;
+  background:
+    radial-gradient(92% 40% at 0 14%, var(--suite-environment-glow), transparent 72%) !important;
+}
+
+.detail-panel dl,
+.detail-panel dl > div {
+  border-color: color-mix(in srgb, var(--nivo-border) 54%, transparent) !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.status-strip {
+  min-height: 38px !important;
+  border: 0 !important;
+  background: color-mix(in srgb, var(--window) 58%, transparent) !important;
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--nivo-border) 34%, transparent) !important;
+  backdrop-filter: blur(14px);
+}
+
+@media (max-width: 1260px) {
+  .library-board {
+    grid-template-columns: 200px minmax(360px, 1fr) 260px !important;
+    gap: 16px !important;
+    padding-right: 12px !important;
+  }
+}
+
+.settings-dialog-body {
+  padding: 18px 20px;
+  background: var(--nivo-surface-1);
+}
+
+.settings-dialog-body > section,
+.settings-dialog-body .settings-section {
+  border: 1px solid var(--nivo-border);
+  border-radius: var(--suite-radius-panel);
+  background: var(--nivo-surface-2);
+  box-shadow: none;
+}
+
+.dialog-actions {
+  gap: 8px;
+  padding: 12px 16px;
+  border-top: 1px solid var(--nivo-border-soft);
+}
+
+/* Pass 3: semantic font-weight hierarchy. */
+.app-shell p,
+.app-shell small,
+.app-shell label,
+.nav-rail > button > span:not(.nivo-icon),
+.nav-rail .rail-tool > span:not(.nivo-icon),
+.detail-panel dt,
+.pool-heading span,
+.section-title span,
+.asset-caption small,
+.dialog-title small,
+.empty-state > span,
+.language-empty > span,
+.auto-tag-empty > span {
+  font-weight: var(--suite-weight-regular) !important;
+}
+
+.app-shell button,
+.nivo-select-trigger,
+.nivo-select-menu button,
+.nivo-context-menu button,
+.category-row,
+.asset-caption > span,
+.detail-panel dd,
+.document-card strong,
+.rule-row strong,
+.auto-tag-file-copy strong,
+.language-button span {
+  font-weight: var(--suite-weight-medium) !important;
+}
+
+.nav-rail > button.active,
+.category-row.active,
+.pool-format-filter button.active,
+button.primary {
+  font-weight: var(--suite-weight-semibold) !important;
+}
+
+.app-shell h1,
+.app-shell h2,
+.app-shell h3,
+.topbar .brand strong,
+.pool-heading strong,
+.detail-panel h2,
+.dialog-title strong,
+.dialog-title h2,
+.section-title strong,
+.library-panel-section > span,
+.empty-state strong,
+.language-empty strong,
+.auto-tag-empty strong {
+  font-weight: var(--suite-weight-semibold) !important;
+}
+
+/* Pass 4: user preference — all interface text uses Regular. */
+html body #root,
+html body #root *,
+html body #root [class],
+html body #root strong,
+html body #root b,
+html body #root h1,
+html body #root h2,
+html body #root h3,
+html body #root h4,
+html body #root button,
+html body #root input,
+html body #root select,
+html body #root textarea {
+  font-weight: var(--suite-weight-regular) !important;
+  font-synthesis: none !important;
+}
+
+.app-shell svg {
+  stroke-width: 1.65;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --suite-motion-fast: 0ms;
+    --suite-motion-default: 0ms;
+  }
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .topbar,
+  .nivo-select-menu,
+  .nivo-context-menu,
+  .context-menu,
+  .app-dialog,
+  .update-download-dialog {
+    background: var(--nivo-surface-1) !important;
+    backdrop-filter: none;
+  }
+}
+
+/* Nivo Suite 0.3 — Cold Blue Workbench final cascade */
+:root,
+:root[data-theme="light"] {
+  --window: #e8edf2; --surface: #fbfcfd; --surface-soft: #eef3f6; --panel: #e3eaf0;
+  --text: #17212b; --muted: #52616f; --muted-2: #778592; --border: rgb(31 54 74 / 16%); --border-soft: rgb(31 54 74 / 8.5%); --shadow: 0 10px 28px rgb(31 54 74 / 14%);
+  --suite-accent: #4f7392; --suite-accent-hover: #426681; --suite-accent-text: #fff; --suite-accent-soft: rgb(79 115 146 / 10%); --suite-accent-border: rgb(79 115 146 / 30%); --suite-focus: rgb(79 115 146 / 18%);
+  --suite-mint: #6e9f98; --suite-mint-soft: rgb(110 159 152 / 11%); --suite-environment-glow: transparent; --suite-material-fill: var(--surface); --suite-material-edge: var(--border); --suite-material-highlight: transparent; --suite-selection-glow: var(--suite-accent-soft);
+  --accent: var(--suite-accent); --accent-soft: var(--suite-accent-soft); --accent-border: var(--suite-accent-border);
+}
+:root[data-theme="dark"] {
+  --window: #0e141b; --surface: #18212b; --surface-soft: #1e2934; --panel: #273440;
+  --text: #e8edf2; --muted: #aab5c0; --muted-2: #7c8996; --border: rgb(196 214 229 / 15%); --border-soft: rgb(196 214 229 / 7.5%); --shadow: 0 12px 32px rgb(0 0 0 / 38%);
+  --suite-accent: #81a7c5; --suite-accent-hover: #95b7d0; --suite-accent-text: #0d1922; --suite-accent-soft: rgb(129 167 197 / 11%); --suite-accent-border: rgb(129 167 197 / 31%); --suite-focus: rgb(129 167 197 / 20%);
+  --suite-mint: #78b5ab; --suite-mint-soft: rgb(120 181 171 / 12%); --suite-environment-glow: transparent; --suite-material-fill: var(--surface); --suite-material-edge: var(--border); --suite-material-highlight: transparent; --suite-selection-glow: var(--suite-accent-soft);
+  --accent: var(--suite-accent); --accent-soft: var(--suite-accent-soft); --accent-border: var(--suite-accent-border);
+}
+:root { --suite-radius-control: 7px; --suite-radius-menu: 8px; --suite-radius-dialog: 12px; --suite-radius-panel: 8px; --suite-material-blur: 0px; --suite-glow-soft: 0px; }
+.app-shell, .workbench, .workspace, .main-workspace { background: var(--window) !important; background-image: none !important; }
+.topbar { border-bottom: 1px solid var(--border-soft) !important; background: var(--surface) !important; background-image: none !important; box-shadow: none !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+.topbar::before, .topbar::after, .nav-rail::before, .nav-rail::after, .library-board::before, .library-board::after, .library-control-panel::before, .library-control-panel::after, .library-board .asset-pool::before, .library-board .asset-pool::after, .library-board .detail-panel::before, .library-board .detail-panel::after, .detail-panel::before, .detail-panel::after { content: none !important; display: none !important; background: none !important; }
+.nav-rail { border-right: 1px solid var(--border-soft) !important; background: var(--window) !important; background-image: none !important; box-shadow: none !important; }
+.library-board { background: var(--window) !important; background-image: none !important; }
+.library-control-panel { border-right: 1px solid var(--border-soft) !important; background: var(--surface-soft) !important; background-image: none !important; box-shadow: none !important; }
+.library-board .asset-pool { background: var(--window) !important; background-image: none !important; box-shadow: none !important; }
+.library-board .detail-panel, .detail-panel { border-left: 1px solid var(--border-soft) !important; background: var(--surface) !important; background-image: none !important; box-shadow: none !important; }
+.searchbox, .app-search, .pool-search.searchbox, .format-filter, .pool-format-filter, .nivo-select-trigger, .naming-settings select, .naming-settings input:not([type="checkbox"]), .language-settings select, .auto-tag-keyword, .auto-tag-output-picker, .segmented {
+  border: 1px solid var(--border) !important; border-radius: var(--suite-radius-control) !important; background: var(--surface) !important; background-image: none !important; box-shadow: none !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
+}
+.searchbox:focus-within, .app-search:focus-within, .pool-search.searchbox:focus-within { border-color: var(--suite-accent) !important; box-shadow: 0 0 0 3px var(--suite-focus) !important; }
+button, select, .nivo-select-trigger { border-radius: var(--suite-radius-control) !important; box-shadow: none !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+.nav-rail button.active, .category-row.active, .format-filter button.active, .pool-format-filter button.active { border-color: var(--suite-accent-border) !important; background: var(--suite-accent-soft) !important; background-image: none !important; box-shadow: inset 2px 0 0 var(--suite-accent) !important; }
+.asset-card { border-color: var(--border-soft) !important; border-radius: var(--suite-radius-panel) !important; background: var(--surface) !important; box-shadow: none !important; }
+.asset-card:hover { border-color: var(--suite-accent-border) !important; box-shadow: none !important; }
+.asset-card.selected { border-color: var(--suite-accent) !important; background: var(--suite-accent-soft) !important; box-shadow: inset 0 0 0 1px var(--suite-accent) !important; }
+.nivo-select-menu, .nivo-context-menu, .context-menu, .app-dialog, .update-download-dialog { border: 1px solid var(--border) !important; border-radius: var(--suite-radius-dialog) !important; background: var(--surface) !important; background-image: none !important; box-shadow: var(--shadow) !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+.naming-workspace, .language-workspace, .auto-tag-workspace, .naming-settings, .language-settings, .auto-tag-settings, .language-preset-overview, .document-card, .auto-tag-file-preview, .auto-tag-summary { background-image: none !important; box-shadow: none !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+.language-preset-overview, .document-card, .auto-tag-file-preview, .auto-tag-summary { border-color: var(--border-soft) !important; border-radius: var(--suite-radius-panel) !important; background: var(--surface) !important; }
+.status-dot, .success-dot, .ready-dot { background: var(--suite-mint) !important; box-shadow: none !important; }
+
+/* Nivo Suite 0.3.1 — definitive linework cascade */
+:root { --suite-radius-panel: 0px; }
+.topbar, .nav-rail, .library-control-panel, .library-board, .library-board .asset-pool, .library-board .detail-panel, .detail-panel { background: var(--window) !important; }
+.library-control-panel { border-right: 1px solid var(--border-soft) !important; }
+.library-board .detail-panel, .detail-panel { border-left: 1px solid var(--border-soft) !important; }
+.library-board, .library-control-panel, .library-board .asset-pool, .library-board .detail-panel { border-radius: 0 !important; box-shadow: none !important; }
+.pool-format-filter, .format-filter { border-width: 0 0 1px !important; border-radius: 0 !important; background: transparent !important; }
+.pool-format-filter button, .format-filter button { border-color: transparent !important; border-radius: 0 !important; background: transparent !important; }
+.pool-format-filter button.active, .format-filter button.active { border-bottom-color: var(--suite-accent) !important; background: var(--suite-accent-soft) !important; box-shadow: none !important; }
+.category-row { border-color: transparent !important; background: transparent !important; }
+.category-row.active { background: var(--suite-accent-soft) !important; box-shadow: inset 2px 0 0 var(--suite-accent) !important; }
+.asset-card, .asset-card:hover, .asset-card.selected { border-color: transparent !important; border-radius: 0 !important; background: transparent !important; box-shadow: none !important; }
+.asset-card .asset-visual { border: 1px solid var(--border-soft); border-radius: 8px; }
+.asset-card:hover .asset-visual { border-color: var(--suite-accent-border); }
+.asset-card.selected .asset-visual { border-color: var(--suite-accent); box-shadow: inset 0 0 0 1px var(--suite-accent); }
+.asset-caption { border-top: 0 !important; background: transparent !important; }
+.detail-panel dl, .detail-panel dl > div, .detail-panel .inspector-section, .detail-panel .detail-section { border-width: 0 0 1px !important; border-color: var(--border-soft) !important; border-radius: 0 !important; background: transparent !important; box-shadow: none !important; }
+.naming-workspace, .language-workspace, .auto-tag-workspace { gap: 0 !important; background: var(--window) !important; }
+.naming-settings, .language-settings, .auto-tag-settings { border-right: 1px solid var(--border-soft) !important; border-radius: 0 !important; background: transparent !important; }
+.language-preset-overview, .document-card, .auto-tag-file-preview, .auto-tag-summary { border-width: 1px 0 0 !important; border-radius: 0 !important; background: transparent !important; }
+
+/* Nivo Suite 0.3.1 — Linework workspace: divide regions, do not frame them. */
+:root { --suite-radius-panel: 0px; }
+.topbar,
+.nav-rail,
+.library-control-panel,
+.library-board,
+.library-board .asset-pool,
+.library-board .detail-panel,
+.detail-panel {
+  background: var(--window) !important;
+}
+.library-control-panel { border-right: 1px solid var(--border-soft) !important; }
+.library-board .detail-panel,
+.detail-panel { border-left: 1px solid var(--border-soft) !important; }
+.library-board,
+.library-control-panel,
+.library-board .asset-pool,
+.library-board .detail-panel {
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+.pool-format-filter,
+.format-filter {
+  border-width: 0 0 1px !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+}
+.pool-format-filter button,
+.format-filter button {
+  border-color: transparent !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+}
+.pool-format-filter button.active,
+.format-filter button.active {
+  border-bottom-color: var(--suite-accent) !important;
+  background: var(--suite-accent-soft) !important;
+  box-shadow: none !important;
+}
+.category-row { border-color: transparent !important; background: transparent !important; }
+.category-row.active { background: var(--suite-accent-soft) !important; box-shadow: inset 2px 0 0 var(--suite-accent) !important; }
+.asset-card,
+.asset-card:hover,
+.asset-card.selected {
+  border-color: transparent !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+.asset-card .asset-visual { border: 1px solid var(--border-soft); border-radius: 8px; }
+.asset-card:hover .asset-visual { border-color: var(--suite-accent-border); }
+.asset-card.selected .asset-visual { border-color: var(--suite-accent); box-shadow: inset 0 0 0 1px var(--suite-accent); }
+.asset-caption { border-top: 0 !important; background: transparent !important; }
+.detail-panel dl,
+.detail-panel dl > div,
+.detail-panel .inspector-section,
+.detail-panel .detail-section {
+  border-width: 0 0 1px !important;
+  border-color: var(--border-soft) !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+.naming-workspace,
+.language-workspace,
+.auto-tag-workspace { gap: 0 !important; background: var(--window) !important; }
+.naming-settings,
+.language-settings,
+.auto-tag-settings { border-right: 1px solid var(--border-soft) !important; border-radius: 0 !important; background: transparent !important; }
+.language-preset-overview,
+.document-card,
+.auto-tag-file-preview,
+.auto-tag-summary {
+  border-width: 1px 0 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+}
+
+/* Settings parity with the current Nivo View implementation. */
+:root:not([data-theme="dark"]) .settings-dialog,
+:root[data-theme="light"] .settings-dialog {
+  --surface-1: #fafafa;
+  --surface-2: #f0f1f3;
+  --surface-3: #e5e6e9;
+  --surface: var(--surface-1);
+  --surface-soft: var(--surface-2);
+  --text-1: #1d1e21;
+  --text-2: #565960;
+  --text-3: #898d95;
+  --text: var(--text-1);
+  --muted: var(--text-2);
+  --muted-2: var(--text-3);
+  --border: rgb(29 30 33 / 14%);
+  --border-soft: rgb(29 30 33 / 7.5%);
+  --shadow: rgb(24 25 28 / 12%);
+  --glass-strong: rgb(250 250 250 / 96%);
+  --suite-material-fill: rgb(255 255 255 / 62%);
+  --suite-material-edge: rgb(255 255 255 / 76%);
+  --suite-material-highlight: rgb(255 255 255 / 88%);
+  --suite-control-accent: #5069e5;
+  --suite-control-accent-hover: #455fd8;
+  --suite-control-accent-text: #ffffff;
+  --suite-control-accent-soft: rgb(82 109 234 / 9%);
+  --suite-control-accent-border: rgb(82 109 234 / 30%);
+}
+
+:root[data-theme="dark"] .settings-dialog {
+  --surface-1: #1a1b1f;
+  --surface-2: #222328;
+  --surface-3: #2b2d33;
+  --surface: var(--surface-1);
+  --surface-soft: var(--surface-2);
+  --text-1: #f1f1f3;
+  --text-2: #a9abb1;
+  --text-3: #71747c;
+  --text: var(--text-1);
+  --muted: var(--text-2);
+  --muted-2: var(--text-3);
+  --border: rgb(255 255 255 / 13%);
+  --border-soft: rgb(255 255 255 / 6.5%);
+  --shadow: rgb(0 0 0 / 50%);
+  --glass-strong: rgb(26 28 32 / 95%);
+  --suite-material-fill: rgb(32 36 38 / 52%);
+  --suite-material-edge: rgb(222 239 235 / 24%);
+  --suite-material-highlight: rgb(243 251 248 / 18%);
+  --suite-control-accent: #627dff;
+  --suite-control-accent-hover: #8fa3ff;
+  --suite-control-accent-text: #10151c;
+  --suite-control-accent-soft: rgb(98 125 255 / 12%);
+  --suite-control-accent-border: rgb(98 125 255 / 34%);
+}
+
+.dialog-backdrop:has(.settings-dialog) {
+  padding: 24px !important;
+  background: rgba(4, 8, 14, .46) !important;
+  background-image: none !important;
+  backdrop-filter: blur(4px) !important;
+  -webkit-backdrop-filter: blur(4px) !important;
+}
+
+#root .settings-dialog {
+  width: min(900px, calc(100vw - 48px)) !important;
+  height: min(720px, calc(100vh - 72px)) !important;
+  max-height: min(720px, calc(100vh - 72px)) !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  border: 1px solid color-mix(in srgb, var(--suite-material-edge) 68%, var(--border)) !important;
+  border-radius: 18px !important;
+  color: var(--text-1) !important;
+  background:
+    linear-gradient(145deg, color-mix(in srgb, var(--suite-material-highlight) 42%, transparent), transparent 34%),
+    color-mix(in srgb, var(--glass-strong) 94%, transparent) !important;
+  box-shadow: inset 0 1px 0 var(--suite-material-highlight), 0 26px 72px color-mix(in srgb, var(--shadow) 54%, transparent) !important;
+  backdrop-filter: blur(28px) saturate(1.18) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(1.18) !important;
+}
+
+#root .settings-dialog > header {
+  min-height: 62px !important;
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  border-bottom: 1px solid color-mix(in srgb, var(--border) 42%, transparent) !important;
+}
+
+#root .settings-dialog > header h2 {
+  margin: 2px 0 0;
+  color: var(--text-1);
+  font-size: var(--suite-type-title) !important;
+  font-weight: var(--suite-weight-semibold) !important;
+}
+
+#root .settings-dialog .eyebrow {
+  color: var(--suite-control-accent);
+  font-size: var(--suite-type-meta) !important;
+  font-weight: var(--suite-weight-semibold) !important;
+  letter-spacing: 1.4px;
+}
+
+#root .settings-layout {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 174px minmax(0, 1fr) !important;
+  overflow: hidden;
+}
+
+#root .settings-tabs {
+  display: grid;
+  align-content: start;
+  gap: 4px;
+  padding: 14px 12px !important;
+  border: 0 !important;
+  border-right: 1px solid var(--border-soft) !important;
+  background: transparent !important;
+}
+
+#root .settings-tabs button {
+  width: 100%;
+  min-height: 40px !important;
+  height: auto !important;
+  padding: 8px 12px !important;
+  justify-content: flex-start;
+  border: 1px solid transparent !important;
+  border-radius: 10px !important;
+  color: var(--text-2) !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  font-size: var(--suite-type-body) !important;
+  font-weight: var(--suite-weight-medium) !important;
+}
+
+#root .settings-tabs button:hover:not(:disabled) {
+  border-color: transparent !important;
+  background: color-mix(in srgb, var(--surface-1) 66%, var(--suite-control-accent-soft)) !important;
+}
+
+#root .settings-tabs button.active {
+  border-color: var(--suite-control-accent-border) !important;
+  color: var(--text-1) !important;
+  background: var(--suite-control-accent-soft) !important;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--suite-control-accent) 8%, transparent) !important;
+  font-weight: var(--suite-weight-semibold) !important;
+}
+
+#root .settings-dialog .settings-content {
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 18px 20px !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  overscroll-behavior: contain;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+#root .settings-pane {
+  min-width: 0;
+  min-height: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+#root .settings-dialog .startup-pane {
+  gap: 12px;
+  padding: 18px;
+  overflow-y: auto;
+}
+
+#root .settings-dialog .startup-card,
+#root .settings-dialog .about-overview-card,
+#root .settings-dialog .about-update-card,
+#root .settings-dialog .migration-facts > div,
+#root .settings-dialog .migration-actions-grid > section,
+#root .settings-dialog .browser-capture-state,
+#root .settings-dialog .pairing-card {
+  border: 1px solid color-mix(in srgb, var(--suite-material-edge) 46%, var(--border)) !important;
+  border-radius: 14px !important;
+  background: color-mix(in srgb, var(--suite-material-fill) 34%, transparent) !important;
+  box-shadow: none !important;
+}
+
+#root .settings-dialog .startup-card {
+  padding: 13px 14px;
+}
+
+#root .settings-dialog .switch-button {
+  display: block !important;
+  box-sizing: border-box;
+  width: 50px !important;
+  min-width: 50px !important;
+  height: 28px !important;
+  min-height: 22px !important;
+  padding: 2px !important;
+  border-color: var(--border) !important;
+  border-radius: 999px !important;
+  background: var(--surface-1) !important;
+  box-shadow: none !important;
+}
+
+#root .settings-dialog .switch-button:hover:not(:disabled) {
+  border-color: var(--suite-control-accent-border) !important;
+  background: var(--surface-1) !important;
+}
+
+#root .settings-dialog .switch-button.on,
+#root .settings-dialog .switch-button.on:hover:not(:disabled) {
+  border-color: var(--suite-control-accent) !important;
+  background: var(--suite-control-accent) !important;
+}
+
+#root .settings-dialog .switch-button i {
+  margin: 0;
+  background: var(--text-3);
+}
+
+#root .settings-dialog .switch-button.on i {
+  background: #fffaf0;
+}
+
+#root .settings-dialog button.primary-button {
+  min-height: 36px;
+  padding-inline: 16px;
+  border-color: var(--suite-control-accent) !important;
+  color: var(--suite-control-accent-text) !important;
+  background: var(--suite-control-accent) !important;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 24%) !important;
+}
+
+#root .settings-dialog button.primary-button:hover:not(:disabled) {
+  border-color: var(--suite-control-accent-hover) !important;
+  color: var(--suite-control-accent-text) !important;
+  background: var(--suite-control-accent-hover) !important;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 28%), 0 3px 10px color-mix(in srgb, var(--suite-control-accent) 18%, transparent) !important;
+}
+
+#root .settings-dialog-about .about-settings-pane {
+  overflow-y: auto;
+}
+
+#root .settings-dialog-about .about-body {
+  width: 100%;
+  max-width: none;
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 18px;
+  user-select: text;
+}
+
+#root .settings-dialog .about-overview-card {
+  display: grid;
+  gap: 16px;
+  padding: 18px;
+}
+
+#root .settings-dialog .about-brand {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+#root .settings-dialog .about-logo {
+  width: 66px;
+  height: 66px;
+  flex: 0 0 66px;
+  overflow: hidden;
+  border-radius: 16px;
+  box-shadow: 0 12px 28px color-mix(in srgb, var(--suite-control-accent) 18%, transparent);
+}
+
+#root .settings-dialog .about-logo img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+#root .settings-dialog .about-brand h3 { margin: 0 0 4px; color: var(--text-1); font-size: 21px; }
+#root .settings-dialog .about-brand p { margin: 0 0 7px !important; padding: 0 !important; border: 0 !important; color: var(--text-2) !important; background: transparent !important; font-size: 12px; }
+#root .settings-dialog .about-brand span { color: var(--text-3); font-size: 11px; }
+#root .settings-dialog .about-description { margin: 0 !important; padding: 0 !important; border: 0 !important; color: var(--text-2) !important; background: transparent !important; font-size: 13px; line-height: 1.8; }
+#root .settings-dialog .about-website { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; min-width: 0; color: inherit; }
+#root .settings-dialog .about-website > span { font-size: 12px; color: var(--muted); }
+#root .settings-dialog .about-website button { display: inline-flex; align-items: center; gap: 6px; min-width: 0; max-width: 100%; min-height: 32px; padding: 3px 0; border: 0 !important; border-radius: 0; background: transparent !important; box-shadow: none !important; color: inherit !important; font-size: 13px; overflow-wrap: anywhere; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+#root .settings-dialog .about-website button:hover { color: inherit !important; text-decoration-thickness: 2px; }
+#root .settings-dialog .about-website button:focus-visible { outline: 2px solid var(--suite-control-accent); outline-offset: 3px; }
+#root .settings-dialog .about-website button svg { flex: 0 0 auto; }
+#root .settings-dialog .about-capabilities { display: flex; flex-wrap: wrap; gap: 7px; }
+#root .settings-dialog .about-capabilities span { padding: 5px 9px; border: 1px solid var(--border); border-radius: 999px; color: var(--text-2); background: var(--surface-2); font-size: 11px; }
+#root .settings-dialog .settings-section-heading { display: grid; gap: 4px; margin: 2px 0 12px; }
+#root .settings-dialog .settings-section-heading strong { color: var(--text-1); font-size: 13px; }
+#root .settings-dialog .settings-section-heading span { color: var(--text-3); font-size: 12px; line-height: 1.6; }
+#root .settings-dialog .about-update-card { min-height: 76px; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 18px; padding: 13px 14px; }
+#root .settings-dialog .about-update-card strong,
+#root .settings-dialog .about-update-card span { display: block; }
+#root .settings-dialog .about-update-card strong { margin-bottom: 5px; color: var(--text-1); font-size: 13px; }
+#root .settings-dialog .about-update-card span { color: var(--text-3); font-size: 12px; line-height: 1.65; }
+#root .settings-dialog .about-update-card .primary-button { min-width: 112px; gap: 7px; white-space: nowrap; }
+#root .settings-dialog .about-copyright { margin: auto 0 0 !important; padding: 12px 0 0 !important; border: 0 !important; border-top: 1px solid var(--border-soft) !important; color: var(--text-3) !important; background: transparent !important; font-size: 11px; }
+
+@media (max-width: 720px) {
+  #root .settings-layout { grid-template-columns: 1fr !important; }
+  #root .settings-tabs { grid-auto-flow: column; grid-auto-columns: 1fr; overflow-x: auto; border-right: 0 !important; border-bottom: 1px solid var(--border-soft) !important; }
+  #root .settings-dialog .about-update-card { grid-template-columns: 1fr; }
+  #root .settings-dialog .about-update-card .primary-button { justify-self: start; }
+}
+
+/* Nivo Suite 0.3.9: one settings baseline across every pane. */
+#root .settings-dialog {
+  --settings-content-inset: 24px;
+  --settings-control-height: 36px;
+}
+#root .settings-dialog > header > div {
+  min-width: 0 !important;
+  display: grid !important;
+  align-content: center !important;
+  gap: 4px !important;
+}
+#root .settings-dialog > header .eyebrow {
+  margin: 0 !important;
+  color: var(--muted-2) !important;
+  font-size: 11px !important;
+  font-weight: 400 !important;
+  line-height: 1 !important;
+  letter-spacing: .12em !important;
+}
+#root .settings-dialog > header h2 {
+  margin: 0 !important;
+  color: var(--text) !important;
+  font-size: 16px !important;
+  font-weight: 400 !important;
+  line-height: 1.25 !important;
+}
+#root .settings-dialog > header .icon-button {
+  width: 36px !important;
+  min-width: 36px !important;
+  height: 36px !important;
+  min-height: 36px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 6px !important;
+  background: transparent !important;
+}
+#root .settings-dialog .startup-pane,
+#root .settings-dialog .migration-panel,
+#root .settings-dialog .browser-capture-panel,
+#root .settings-dialog .about-body {
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: var(--settings-content-inset) !important;
+  box-sizing: border-box !important;
+}
+#root .settings-dialog .settings-section-heading {
+  gap: 4px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+#root .settings-dialog .settings-section-heading strong,
+#root .settings-dialog .startup-card strong,
+#root .settings-dialog .about-update-card strong {
+  color: var(--text) !important;
+  font-size: 13px !important;
+  font-weight: 400 !important;
+  line-height: 1.45 !important;
+}
+#root .settings-dialog .settings-section-heading span,
+#root .settings-dialog .startup-card span,
+#root .settings-dialog .about-update-card span {
+  color: var(--muted-2) !important;
+  font-size: 12px !important;
+  font-weight: 400 !important;
+  line-height: 1.55 !important;
+}
+#root .settings-dialog .startup-card,
+#root .settings-dialog .about-update-card {
+  min-height: 76px !important;
+  padding: 14px !important;
+}
+#root .settings-dialog button.primary-button,
+#root .settings-dialog button.secondary-button {
+  min-height: var(--settings-control-height) !important;
+  padding: 0 16px !important;
+  border-radius: 6px !important;
+  font-size: 13px !important;
+  font-weight: 400 !important;
+  white-space: nowrap !important;
+}
+#root .settings-dialog-about .about-body {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 24px !important;
+}
+#root .settings-dialog-about .about-overview-card {
+  display: grid !important;
+  grid-template-columns: 72px minmax(0, 1fr) !important;
+  align-items: start !important;
+  gap: 20px !important;
+  padding: 0 0 24px !important;
+}
+#root .settings-dialog-about .about-overview-copy {
+  min-width: 0 !important;
+  display: grid !important;
+  gap: 18px !important;
+}
+#root .settings-dialog-about .about-brand {
+  display: flex !important;
+  align-items: flex-start !important;
+  justify-content: space-between !important;
+  gap: 20px !important;
+}
+#root .settings-dialog-about .about-brand > div { min-width: 0 !important; }
+#root .settings-dialog-about .about-brand h3 {
+  margin: 0 0 4px !important;
+  font-size: 20px !important;
+  font-weight: 400 !important;
+}
+#root .settings-dialog-about .about-brand p,
+#root .settings-dialog-about .about-version,
+#root .settings-dialog-about .about-description,
+#root .settings-dialog-about .about-capabilities span {
+  font-size: 12px !important;
+  font-weight: 400 !important;
+}
+#root .settings-dialog-about .about-version {
+  flex: 0 0 auto !important;
+  padding-top: 4px !important;
+  color: var(--muted-2) !important;
+  white-space: nowrap !important;
+}
+#root .settings-dialog-about .about-update-section {
+  width: 100% !important;
+  display: grid !important;
+  gap: 12px !important;
+  margin: 0 !important;
+}
+#root .settings-dialog-about .about-update-card {
+  grid-template-columns: minmax(0, 1fr) auto !important;
+  gap: 24px !important;
+}
+#root .settings-dialog-about .about-update-card .primary-button {
+  min-width: 112px !important;
+}
+#root .settings-dialog-about .about-copyright {
+  width: 100% !important;
+  margin: auto 0 0 !important;
+  padding-top: 16px !important;
+  font-size: 11px !important;
+}
+@media (max-width: 720px) {
+  #root .settings-dialog-about .about-overview-card {
+    grid-template-columns: 56px minmax(0, 1fr) !important;
+    gap: 14px !important;
+  }
+  #root .settings-dialog-about .about-update-card {
+    grid-template-columns: 1fr !important;
+  }
+  #root .settings-dialog-about .about-update-card .primary-button {
+    justify-self: start !important;
+  }
+}
+
+/* Palette swatches carry content color, so generic button surfaces must not repaint them. */
+.palette-dots > button {
+  width: 14px !important;
+  min-width: 14px !important;
+  height: 14px !important;
+  min-height: 14px !important;
+  padding: 0 !important;
+  border: 1px solid rgba(255, 255, 255, .3) !important;
+  border-radius: 50% !important;
+  background: var(--palette-color, #34383a) !important;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .52) !important;
+}
+
+.palette-dots > button:hover:not(:disabled),
+.palette-dots > button:active:not(:disabled) {
+  border-color: rgba(255, 255, 255, .58) !important;
+  background: var(--palette-color) !important;
+}
+
+/* Keep the startup toggle pixel-aligned with Nivo View despite generic button rules. */
+.switch-button {
+  display: block !important;
+  box-sizing: border-box;
+  width: 50px !important;
+  min-width: 50px !important;
+  height: 28px !important;
+  min-height: 28px !important;
+  padding: 3px !important;
+  border-color: var(--border) !important;
+  border-radius: 999px !important;
+  background: var(--surface) !important;
+  box-shadow: none !important;
+}
+
+.switch-button:hover:not(:disabled) {
+  border-color: var(--accent-border) !important;
+  background: var(--surface-soft) !important;
+}
+
+.switch-button.on,
+.switch-button.on:hover:not(:disabled) {
+  border-color: color-mix(in srgb, var(--accent) 70%, var(--border)) !important;
+  background: color-mix(in srgb, var(--accent) 32%, var(--surface)) !important;
+}
+
+/* Suite migration v4: refined search and borderless utility workspaces. */
+.pool-search.searchbox {
+  position: relative !important;
+  flex: 1 1 300px !important;
+  width: min(32vw, 420px) !important;
+  min-width: 260px !important;
+  max-width: 420px !important;
+  height: 38px !important;
+  min-height: 38px !important;
+  gap: 9px !important;
+  padding: 3px 14px 3px 5px !important;
+  border: 1px solid color-mix(in srgb, var(--suite-material-edge) 82%, var(--nivo-border)) !important;
+  border-radius: 999px !important;
+  color: var(--nivo-text-3) !important;
+  background:
+    linear-gradient(105deg, color-mix(in srgb, var(--suite-material-highlight) 74%, transparent), transparent 38%),
+    color-mix(in srgb, var(--suite-material-fill) 88%, var(--window)) !important;
+  box-shadow:
+    inset 0 1px 0 var(--suite-material-highlight),
+    inset 0 -1px 0 color-mix(in srgb, var(--nivo-border) 26%, transparent),
+    0 8px 24px color-mix(in srgb, var(--nivo-shadow) 18%, transparent) !important;
+  backdrop-filter: blur(24px) saturate(1.28) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(1.28) !important;
+  transition: border-color var(--suite-motion-default) var(--suite-ease), box-shadow var(--suite-motion-default) var(--suite-ease), background-color var(--suite-motion-default) var(--suite-ease) !important;
+}
+
+.pool-search.searchbox > svg {
+  flex: 0 0 auto;
+  box-sizing: content-box;
+  width: 15px;
+  height: 15px;
+  padding: 6px;
+  border: 1px solid color-mix(in srgb, var(--suite-material-edge) 56%, transparent);
+  border-radius: 50%;
+  color: var(--nivo-text-2);
+  background: color-mix(in srgb, var(--suite-material-highlight) 34%, transparent);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--suite-material-highlight) 72%, transparent);
+}
+
+.pool-search.searchbox input {
+  height: 30px !important;
+  min-height: 30px !important;
+  padding: 0 !important;
+  color: var(--nivo-text-1) !important;
+  font-size: var(--suite-type-body) !important;
+}
+
+.pool-search.searchbox input::placeholder {
+  color: var(--nivo-text-3) !important;
+  opacity: .86;
+}
+
+/* The search shell owns the visual outline; its contents stay borderless. */
+.pool-search.searchbox > svg {
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.pool-search.searchbox input {
+  border: 0 !important;
+  border-radius: 0 !important;
+  outline: 0 !important;
+  background: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}
+
+.pool-search.searchbox:hover {
+  border-color: color-mix(in srgb, var(--suite-material-edge) 92%, var(--suite-accent-border)) !important;
+}
+
+.pool-search.searchbox:focus-within {
+  border-color: color-mix(in srgb, var(--suite-accent) 72%, var(--suite-material-edge)) !important;
+  background:
+    linear-gradient(105deg, color-mix(in srgb, var(--suite-material-highlight) 82%, transparent), transparent 40%),
+    color-mix(in srgb, var(--suite-material-fill) 92%, var(--window)) !important;
+  box-shadow:
+    inset 0 1px 0 var(--suite-material-highlight),
+    0 0 0 3px var(--suite-focus),
+    0 12px 30px color-mix(in srgb, var(--nivo-shadow) 24%, transparent) !important;
+}
+
+.naming-workspace,
+.language-workspace,
+.auto-tag-workspace {
+  min-height: 0 !important;
+  grid-template-columns: 304px minmax(0, 1fr) !important;
+  gap: 28px !important;
+  padding: 16px 24px 18px 14px !important;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.naming-workspace::before,
+.naming-workspace::after,
+.language-workspace::before,
+.language-workspace::after,
+.auto-tag-workspace::before,
+.auto-tag-workspace::after,
+.naming-settings::before,
+.naming-settings::after,
+.rules-panel::before,
+.rules-panel::after,
+.language-settings::before,
+.language-settings::after,
+.language-content::before,
+.language-content::after,
+.auto-tag-settings::before,
+.auto-tag-settings::after,
+.auto-tag-content::before,
+.auto-tag-content::after {
+  display: none !important;
+  content: none !important;
+}
+
+.naming-settings,
+.language-settings,
+.auto-tag-settings,
+.rules-panel,
+.language-content,
+.auto-tag-content {
+  min-width: 0 !important;
+  min-height: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+}
+
+.naming-settings,
+.language-settings,
+.auto-tag-settings {
+  padding: 12px 8px 12px 12px !important;
+}
+
+.rules-panel,
+.language-content,
+.auto-tag-content {
+  padding: 12px 14px !important;
+}
+
+.section-title {
+  min-height: 46px !important;
+  margin-bottom: 6px !important;
+  padding: 0 2px !important;
+}
+
+.section-title > svg {
+  box-sizing: content-box;
+  padding: 7px;
+  border: 1px solid color-mix(in srgb, var(--suite-material-edge) 62%, transparent);
+  border-radius: 11px;
+  color: var(--suite-accent);
+  background: color-mix(in srgb, var(--suite-material-fill) 58%, transparent);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--suite-material-highlight) 72%, transparent);
+}
+
+.naming-settings > label,
+.language-settings > label,
+.auto-tag-settings > label,
+.section-title span,
+.scope-note,
+.rule-description,
+.auto-tag-steps small,
+.auto-tag-file-copy small,
+.auto-tag-file-state small {
+  font-size: var(--suite-type-secondary) !important;
+  font-weight: 400 !important;
+}
+
+.naming-settings select,
+.naming-settings input:not([type="checkbox"]),
+.language-settings select,
+.auto-tag-keyword,
+.auto-tag-output-picker,
+.segmented,
+.language-preset-overview,
+.document-card {
+  border: 1px solid color-mix(in srgb, var(--suite-material-edge) 72%, var(--nivo-border)) !important;
+  border-radius: 11px !important;
+  background:
+    linear-gradient(145deg, color-mix(in srgb, var(--suite-material-highlight) 50%, transparent), transparent 52%),
+    color-mix(in srgb, var(--suite-material-fill) 66%, transparent) !important;
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--suite-material-highlight) 72%, transparent) !important;
+  backdrop-filter: blur(16px) saturate(1.14);
+}
+
+.segmented {
+  padding: 3px !important;
+}
+
+.segmented button {
+  min-height: 32px !important;
+  border: 1px solid transparent !important;
+  border-radius: 8px !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.segmented button.active,
+.language-button.active {
+  border-color: color-mix(in srgb, var(--suite-material-edge) 72%, transparent) !important;
+  background:
+    linear-gradient(145deg, color-mix(in srgb, var(--suite-material-highlight) 68%, transparent), transparent 58%),
+    color-mix(in srgb, var(--suite-selection-glow) 62%, transparent) !important;
+  box-shadow: inset 0 1px 0 var(--suite-material-highlight), 0 0 20px var(--suite-selection-glow) !important;
+}
+
+.rules-header,
+.rules-footer {
+  border-color: color-mix(in srgb, var(--nivo-border) 42%, transparent) !important;
+  background: transparent !important;
+}
+
+.rules-header {
+  min-height: 52px !important;
+  padding: 0 0 12px !important;
+}
+
+.rules-footer {
+  min-height: 52px !important;
+  padding: 12px 0 0 !important;
+}
+
+.rules-header button,
+.rules-footer button:not(.primary),
+.auto-tag-header-actions button {
+  border-color: color-mix(in srgb, var(--suite-material-edge) 58%, transparent) !important;
+  border-radius: 999px !important;
+  background: color-mix(in srgb, var(--suite-material-fill) 48%, transparent) !important;
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--suite-material-highlight) 60%, transparent) !important;
+}
+
+.rule-row,
+.auto-tag-row {
+  border: 1px solid transparent !important;
+  border-radius: 12px !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.rule-row:hover,
+.auto-tag-row:hover {
+  border-color: color-mix(in srgb, var(--suite-material-edge) 56%, transparent) !important;
+  background: color-mix(in srgb, var(--suite-material-fill) 44%, transparent) !important;
+}
+
+.rule-row select,
+.rule-row input {
+  border-color: color-mix(in srgb, var(--suite-material-edge) 60%, var(--nivo-border)) !important;
+  border-radius: 9px !important;
+  background: color-mix(in srgb, var(--suite-material-fill) 54%, transparent) !important;
+}
+
+.language-buttons {
+  gap: 10px !important;
+  padding: 14px 0 !important;
+}
+
+.language-button {
+  min-height: 48px !important;
+  border: 1px solid color-mix(in srgb, var(--suite-material-edge) 46%, transparent) !important;
+  border-radius: 12px !important;
+  background: color-mix(in srgb, var(--suite-material-fill) 42%, transparent) !important;
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--suite-material-highlight) 44%, transparent) !important;
+}
+
+.language-results {
+  gap: 20px !important;
+  border-color: color-mix(in srgb, var(--nivo-border) 42%, transparent) !important;
+}
+
+.language-results section {
+  padding: 12px 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.auto-tag-keyword {
+  min-height: 40px !important;
+  padding: 5px 10px !important;
+  color: var(--suite-accent) !important;
+}
+
+.auto-tag-keyword input {
+  min-height: 30px !important;
+  color: var(--nivo-text-1) !important;
+  font-family: var(--suite-font-sans) !important;
+  font-size: var(--suite-type-body) !important;
+  font-weight: 400 !important;
+}
+
+.auto-tag-steps {
+  gap: 2px !important;
+  margin: 4px 0 8px !important;
+}
+
+.auto-tag-steps > div {
+  min-height: 52px !important;
+  padding: 8px 2px !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+}
+
+.auto-tag-steps > div > span {
+  width: 24px !important;
+  height: 24px !important;
+  border: 1px solid color-mix(in srgb, var(--suite-material-edge) 64%, transparent);
+  background: color-mix(in srgb, var(--suite-selection-glow) 54%, transparent) !important;
+  font-size: var(--suite-type-meta) !important;
+  font-weight: 400 !important;
+}
+
+.auto-tag-dropzone {
+  min-height: 76px !important;
+  margin: 14px 0 12px !important;
+  border: 1px dashed color-mix(in srgb, var(--suite-accent) 48%, var(--suite-material-edge)) !important;
+  border-radius: 14px !important;
+  background:
+    linear-gradient(145deg, color-mix(in srgb, var(--suite-material-highlight) 44%, transparent), transparent 58%),
+    color-mix(in srgb, var(--suite-selection-glow) 32%, transparent) !important;
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--suite-material-highlight) 60%, transparent) !important;
+}
+
+.auto-tag-file-preview {
+  border-color: color-mix(in srgb, var(--suite-material-edge) 54%, var(--nivo-border)) !important;
+  border-radius: 11px !important;
+}
+
+.auto-tag-summary {
+  border-radius: 12px !important;
+  background: color-mix(in srgb, #3a9b68 8%, var(--suite-material-fill)) !important;
+}
+
+@media (max-width: 1080px) {
+  .naming-workspace,
+  .language-workspace,
+  .auto-tag-workspace {
+    grid-template-columns: 264px minmax(0, 1fr) !important;
+    gap: 18px !important;
+    padding-right: 16px !important;
+  }
+
+  .pool-search.searchbox {
+    min-width: 220px !important;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .pool-search.searchbox,
+  .naming-settings select,
+  .naming-settings input:not([type="checkbox"]),
+  .language-settings select,
+  .auto-tag-keyword,
+  .auto-tag-output-picker,
+  .segmented,
+  .language-preset-overview,
+  .document-card {
+    background: var(--nivo-surface-1) !important;
+    backdrop-filter: none !important;
+  }
+}
+
+/* Nivo Suite 0.3.1 — definitive linework layer */
+.app-shell, .workbench, .workspace, .main-workspace { background: var(--window) !important; background-image: none !important; }
+.topbar { border-bottom: 1px solid var(--border-soft) !important; background: var(--window) !important; background-image: none !important; box-shadow: none !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+.topbar::before, .topbar::after, .nav-rail::before, .nav-rail::after, .library-board::before, .library-board::after, .library-control-panel::before, .library-control-panel::after, .library-board .asset-pool::before, .library-board .asset-pool::after, .library-board .detail-panel::before, .library-board .detail-panel::after, .detail-panel::before, .detail-panel::after { content: none !important; display: none !important; background: none !important; }
+.nav-rail { border-right: 1px solid var(--border-soft) !important; background: var(--window) !important; background-image: none !important; box-shadow: none !important; }
+.library-board { background: var(--window) !important; background-image: none !important; }
+.library-control-panel { border-right: 1px solid var(--border-soft) !important; border-radius: 0 !important; background: var(--window) !important; background-image: none !important; box-shadow: none !important; }
+.library-board .asset-pool { background: var(--window) !important; background-image: none !important; box-shadow: none !important; }
+.library-board .detail-panel, .detail-panel { border-left: 1px solid var(--border-soft) !important; border-radius: 0 !important; background: var(--window) !important; background-image: none !important; box-shadow: none !important; }
+.searchbox, .app-search, .pool-search.searchbox, .format-filter, .pool-format-filter, .nivo-select-trigger, .naming-settings select, .naming-settings input:not([type="checkbox"]), .language-settings select, .auto-tag-keyword, .auto-tag-output-picker, .segmented { border: 1px solid var(--border) !important; border-radius: var(--suite-radius-control) !important; background: var(--surface) !important; background-image: none !important; box-shadow: none !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+.searchbox:focus-within, .app-search:focus-within, .pool-search.searchbox:focus-within { border-color: var(--suite-accent) !important; box-shadow: 0 0 0 3px var(--suite-focus) !important; }
+button, select, .nivo-select-trigger { border-radius: var(--suite-radius-control) !important; box-shadow: none !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+.nav-rail button.active, .category-row.active { border-color: transparent !important; background: var(--suite-accent-soft) !important; background-image: none !important; box-shadow: inset 2px 0 0 var(--suite-accent) !important; }
+.format-filter, .pool-format-filter { border-width: 0 0 1px !important; border-radius: 0 !important; background: transparent !important; }
+.format-filter button, .pool-format-filter button { border-color: transparent !important; border-radius: 0 !important; background: transparent !important; }
+.format-filter button.active, .pool-format-filter button.active { border-bottom-color: var(--suite-accent) !important; background: var(--suite-accent-soft) !important; box-shadow: none !important; }
+.asset-card, .asset-card:hover, .asset-card.selected { border-color: transparent !important; border-radius: 0 !important; background: transparent !important; box-shadow: none !important; }
+.asset-card .asset-visual { border: 1px solid var(--border-soft); border-radius: 8px; }
+.asset-card:hover .asset-visual { border-color: var(--suite-accent-border); }
+.asset-card.selected .asset-visual { border-color: var(--suite-accent); box-shadow: inset 0 0 0 1px var(--suite-accent); }
+.asset-caption { border-top: 0 !important; background: transparent !important; }
+.detail-panel dl, .detail-panel dl > div, .detail-panel .inspector-section, .detail-panel .detail-section { border-width: 0 0 1px !important; border-color: var(--border-soft) !important; border-radius: 0 !important; background: transparent !important; box-shadow: none !important; }
+.nivo-select-menu, .nivo-context-menu, .context-menu, .app-dialog, .update-download-dialog { border: 1px solid var(--border) !important; border-radius: var(--suite-radius-dialog) !important; background: var(--surface) !important; background-image: none !important; box-shadow: var(--shadow) !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+.naming-workspace, .language-workspace, .auto-tag-workspace, .naming-settings, .language-settings, .auto-tag-settings, .language-preset-overview, .document-card, .auto-tag-file-preview, .auto-tag-summary { background-image: none !important; box-shadow: none !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+.naming-workspace, .language-workspace, .auto-tag-workspace { gap: 0 !important; background: var(--window) !important; }
+.naming-settings, .language-settings, .auto-tag-settings { border-right: 1px solid var(--border-soft) !important; border-radius: 0 !important; background: transparent !important; }
+.language-preset-overview, .document-card, .auto-tag-file-preview, .auto-tag-summary { border-width: 1px 0 0 !important; border-color: var(--border-soft) !important; border-radius: 0 !important; background: transparent !important; }
+.status-dot, .success-dot, .ready-dot { background: var(--suite-mint) !important; box-shadow: none !important; }
+
+.settings-dialog {
+  --surface-1: var(--surface);
+  --surface-2: var(--surface-soft);
+  --text-1: var(--text);
+  --text-2: var(--muted);
+  --text-3: var(--muted-2);
+  --glass-strong: var(--surface);
+  --suite-material-fill: var(--surface);
+  --suite-material-edge: var(--border);
+  --suite-material-highlight: transparent;
+  background: var(--window) !important;
+  background-image: none !important;
+}
+.settings-dialog .settings-sidebar,
+.settings-dialog .settings-navigation { border-right: 1px solid var(--border-soft) !important; border-radius: 0 !important; background: transparent !important; }
+.settings-dialog .settings-card,
+.settings-dialog .settings-section,
+.settings-dialog .settings-row { border-width: 0 0 1px !important; border-color: var(--border-soft) !important; border-radius: 0 !important; background: transparent !important; box-shadow: none !important; }
+
+/* Nivo Suite 0.3.2 — one shape language, fewer framed controls. */
+:root { --suite-radius-control: 6px; --suite-radius-menu: 8px; --suite-radius-dialog: 8px; }
+.nav-rail button,
+.nav-rail .rail-tool,
+.pool-heading button,
+.filter-actions button,
+.library-flow-actions button {
+  border-color: transparent !important;
+  border-radius: 6px !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+.nav-rail button:hover:not(:disabled),
+.nav-rail .rail-tool:hover:not(:disabled),
+.pool-heading button:hover:not(:disabled),
+.filter-actions button:hover:not(:disabled),
+.library-flow-actions button:hover:not(:disabled) { border-color: transparent !important; background: var(--suite-accent-soft) !important; }
+.nav-rail button.active,
+.nav-rail .rail-tool.active { border-color: transparent !important; background: var(--suite-accent-soft) !important; box-shadow: inset 2px 0 0 var(--suite-accent) !important; }
+.category-row,
+.category-row.active { border-color: transparent !important; border-radius: 0 !important; }
+.pool-format-filter,
+.pool-format-filter button,
+.format-filter,
+.format-filter button { border-radius: 0 !important; }
+.searchbox,
+.app-search,
+.pool-search.searchbox { border-radius: 6px !important; }
+.library-tuning label { border: 0 !important; border-radius: 0 !important; background: transparent !important; box-shadow: none !important; }
+.library-tuning select {
+  border-width: 0 0 1px !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+}
+.library-tuning input[type="range"] { border: 0 !important; border-radius: 0 !important; background: transparent !important; box-shadow: none !important; }
+.asset-card .asset-visual { border-radius: 6px !important; }
+.nivo-select-menu,
+.nivo-context-menu,
+.context-menu,
+.app-dialog,
+.update-download-dialog { border-radius: 8px !important; }
+
+/* Library kind navigation: one baseline and one active indicator, never a box. */
+.pool-format-filter.format-filter {
+  padding: 0 !important;
+  border: 0 !important;
+  border-bottom: 1px solid var(--border-soft) !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  overflow: visible !important;
+}
+.pool-format-filter.format-filter button {
+  position: relative;
+  min-height: 38px !important;
+  padding: 0 18px !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  color: var(--muted) !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+.pool-format-filter.format-filter button:hover:not(:disabled) {
+  color: var(--text) !important;
+  background: transparent !important;
+}
+.pool-format-filter.format-filter button.active {
+  color: var(--text) !important;
+  background: transparent !important;
+  box-shadow: inset 0 -2px 0 var(--suite-accent) !important;
+}
+.pool-format-filter.format-filter button small { color: var(--muted-2) !important; }
+.pool-format-filter.format-filter button.active small { color: var(--suite-accent) !important; }
+
+/* Nivo Suite 0.3.3 — cross-workspace frame reduction. */
+.pairing-card,
+.document-card,
+.language-board-row,
+.language-preset-overview,
+.language-preset-dimension-row,
+.language-token-example,
+.language-scope-settings,
+.language-preset-token-preview,
+.transfer-preview-facts,
+.update-notes-card,
+.update-version-card,
+.about-overview-card,
+.about-update-card,
+.startup-card,
+.auto-tag-file-preview,
+.auto-tag-summary,
+.settings-dialog .settings-card,
+.settings-dialog .settings-section,
+.settings-dialog .settings-row {
+  border-width: 0 0 1px !important;
+  border-color: var(--border-soft) !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}
+.language-buttons,
+.segmented,
+.language-dimension-scopes {
+  padding: 0 !important;
+  border: 0 !important;
+  border-bottom: 1px solid var(--border-soft) !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+.language-buttons button,
+.segmented button,
+.language-dimension-scopes button {
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+.language-buttons button:hover:not(:disabled),
+.segmented button:hover:not(:disabled),
+.language-dimension-scopes button:hover:not(:disabled) { background: transparent !important; color: var(--text) !important; }
+.language-buttons button.active,
+.segmented button.active,
+.language-dimension-scopes button.active { background: transparent !important; box-shadow: inset 0 -2px 0 var(--suite-accent) !important; }
+.auto-tag-header-actions button,
+.auto-tag-row-actions button,
+.language-preset-list-actions button,
+.language-preset-editor-footer button:not(.primary),
+.settings-dialog header button,
+.settings-dialog .settings-actions button:not(.primary) {
+  border-color: transparent !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+.auto-tag-header-actions button:hover:not(:disabled),
+.auto-tag-row-actions button:hover:not(:disabled),
+.language-preset-list-actions button:hover:not(:disabled),
+.settings-dialog header button:hover:not(:disabled) { background: var(--suite-accent-soft) !important; }
+.auto-tag-steps { border: 0 !important; border-radius: 0 !important; background: transparent !important; box-shadow: none !important; }
+.auto-tag-steps > div { border-bottom: 1px solid var(--border-soft) !important; border-radius: 0 !important; background: transparent !important; box-shadow: none !important; }
+.auto-tag-dropzone {
+  border-color: var(--suite-accent-border) !important;
+  border-radius: 6px !important;
+  background: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}
+.detail-preview-frame,
+.color-editor-preview { border-radius: 6px !important; box-shadow: none !important; }
+.settings-dialog .settings-pane,
+.settings-dialog .settings-content,
+.settings-dialog .startup-pane,
+.settings-dialog .about-settings-pane,
+.settings-dialog .migration-panel,
+.settings-dialog .browser-capture-panel { border-radius: 0 !important; background: transparent !important; box-shadow: none !important; }
+
+/* Nivo Suite 0.3.4 — one selection grammar for vertical navigation. */
+.nav-rail > button,
+.nav-rail .rail-tool,
+.category-row,
+.settings-menu-item,
+.language-preset-list-item {
+  border-color: transparent !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+.nav-rail > button:hover:not(:disabled),
+.nav-rail .rail-tool:hover:not(:disabled),
+.category-row:hover:not(:disabled),
+.settings-menu-item:hover:not(:disabled),
+.language-preset-list-item:hover:not(:disabled) {
+  color: var(--text) !important;
+  border-color: transparent !important;
+  border-radius: 0 !important;
+  background: var(--suite-accent-soft) !important;
+  box-shadow: none !important;
+}
+.nav-rail > button.active,
+.nav-rail .rail-tool.active,
+.category-row.active,
+.settings-menu-item.active,
+.language-preset-list-item.active {
+  color: var(--text) !important;
+  border-color: transparent !important;
+  border-radius: 0 !important;
+  background: var(--suite-accent-soft) !important;
+  box-shadow: inset 2px 0 0 var(--suite-accent) !important;
+}
+
+/* Nivo Suite 0.3.6 — solid blue actions always use white content. */
+:root[data-theme="light"],
+:root[data-theme="dark"] {
+  --suite-control-accent: #5069e5;
+  --suite-control-accent-hover: #455fd8;
+  --suite-control-accent-text: #ffffff;
+}
+button.primary,
+button.primary:hover:not(:disabled),
+button.primary:active:not(:disabled),
+.settings-dialog button.primary-button,
+.settings-dialog button.primary-button:hover:not(:disabled),
+.settings-dialog button.primary-button:active:not(:disabled),
+.rules-footer .execute,
+.detail-buttons .primary {
+  color: #ffffff !important;
+  border-color: var(--suite-control-accent) !important;
+  background: var(--suite-control-accent) !important;
+}
+button.primary:hover:not(:disabled),
+.settings-dialog button.primary-button:hover:not(:disabled),
+.rules-footer .execute:hover:not(:disabled),
+.detail-buttons .primary:hover:not(:disabled) {
+  border-color: var(--suite-control-accent-hover) !important;
+  background: var(--suite-control-accent-hover) !important;
+}
+button.primary svg,
+button.primary .nivo-icon,
+.settings-dialog button.primary-button svg,
+.settings-dialog button.primary-button .nivo-icon,
+.rules-footer .execute svg,
+.detail-buttons .primary svg {
+  color: #ffffff !important;
+  stroke: currentColor !important;
+}
+
+/* Nivo Suite 0.3.7 — definitive flat settings center. */
+#root .settings-dialog .settings-tabs {
+  gap: 0 !important;
+  padding: 12px 0 !important;
+  border: 0 !important;
+  border-right: 1px solid var(--border-soft) !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+#root .settings-dialog .settings-tabs button {
+  min-height: 38px !important;
+  padding: 8px 16px !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  color: var(--text-2) !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+#root .settings-dialog .settings-tabs button:hover:not(:disabled) {
+  color: var(--text-1) !important;
+  background: var(--suite-accent-soft) !important;
+  box-shadow: none !important;
+}
+#root .settings-dialog .settings-tabs button.active {
+  color: var(--text-1) !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: var(--suite-accent-soft) !important;
+  box-shadow: inset 2px 0 0 var(--suite-accent) !important;
+}
+#root .settings-dialog .startup-card,
+#root .settings-dialog .about-overview-card,
+#root .settings-dialog .about-update-card,
+#root .settings-dialog .browser-capture-state,
+#root .settings-dialog .pairing-card {
+  border-width: 0 0 1px !important;
+  border-color: var(--border-soft) !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}
+#root .settings-dialog .about-capabilities {
+  gap: 0 !important;
+  padding-top: 2px;
+}
+#root .settings-dialog .about-capabilities span {
+  padding: 0 10px !important;
+  border: 0 !important;
+  border-right: 1px solid var(--border-soft) !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+#root .settings-dialog .about-capabilities span:first-child { padding-left: 0 !important; }
+#root .settings-dialog .about-capabilities span:last-child { border-right: 0 !important; }
+#root .settings-dialog .migration-facts {
+  gap: 0 !important;
+  border-top: 1px solid var(--border-soft) !important;
+  border-bottom: 1px solid var(--border-soft) !important;
+}
+#root .settings-dialog .migration-facts > div {
+  border: 0 !important;
+  border-right: 1px solid var(--border-soft) !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+#root .settings-dialog .migration-facts > div:last-child { border-right: 0 !important; }
+#root .settings-dialog .migration-actions-grid {
+  gap: 0 !important;
+  border-top: 1px solid var(--border-soft) !important;
+  border-bottom: 1px solid var(--border-soft) !important;
+}
+#root .settings-dialog .migration-actions-grid > section {
+  border: 0 !important;
+  border-right: 1px solid var(--border-soft) !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+#root .settings-dialog .migration-actions-grid > section:last-child { border-right: 0 !important; }
+#root .settings-dialog .settings-inline-result,
+#root .settings-dialog .migration-note {
+  border-width: 0 0 0 2px !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+@media (max-width: 720px) {
+  #root .settings-dialog .settings-tabs {
+    padding: 0 !important;
+    border-right: 0 !important;
+    border-bottom: 1px solid var(--border-soft) !important;
+  }
+  #root .settings-dialog .settings-tabs button.active {
+    box-shadow: inset 0 -2px 0 var(--suite-accent) !important;
+  }
+  #root .settings-dialog .migration-facts > div,
+  #root .settings-dialog .migration-actions-grid > section {
+    border-right: 0 !important;
+    border-bottom: 1px solid var(--border-soft) !important;
+  }
+  #root .settings-dialog .migration-facts > div:last-child,
+  #root .settings-dialog .migration-actions-grid > section:last-child { border-bottom: 0 !important; }
+}
+
+/* Nivo Suite 0.3.8 — shared View-led window and settings composition. */
+#root .topbar {
+  height: 40px !important;
+  min-height: 40px !important;
+  flex: 0 0 40px !important;
+  padding: 0 calc(44px * 4) 0 14px !important;
+  border-bottom: 1px solid var(--border-soft) !important;
+  background: var(--surface) !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}
+#root .topbar .brand {
+  height: 40px !important;
+  min-width: 0 !important;
+  gap: 8px !important;
+}
+#root .topbar .brand img {
+  width: 20px !important;
+  height: 20px !important;
+  flex: 0 0 20px !important;
+  border-radius: 0 !important;
+  object-fit: contain !important;
+}
+#root .topbar .brand strong {
+  color: var(--text) !important;
+  font-size: 13px !important;
+  font-weight: 400 !important;
+}
+#root .topbar-controls { height: 40px !important; }
+#root .topbar-controls > button {
+  width: 44px !important;
+  min-width: 44px !important;
+  height: 40px !important;
+  min-height: 40px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  color: var(--muted) !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+#root .topbar-controls > button:hover:not(:disabled) {
+  color: var(--text) !important;
+  background: color-mix(in srgb, var(--text) 8%, transparent) !important;
+}
+#root .topbar-controls > .topbar-pin.active {
+  color: var(--suite-accent) !important;
+  background: var(--suite-accent-soft) !important;
+}
+#root .topbar-controls > .topbar-close:hover:not(:disabled) {
+  color: #ffffff !important;
+  background: #c42b1c !important;
+}
+#root .settings-dialog {
+  width: min(900px, calc(100vw - 48px)) !important;
+  height: min(720px, calc(100vh - 72px)) !important;
+  max-height: min(720px, calc(100vh - 72px)) !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 8px !important;
+  background: var(--window) !important;
+  background-image: none !important;
+  box-shadow: 0 16px 42px var(--shadow) !important;
+}
+#root .settings-dialog > header {
+  height: 72px !important;
+  min-height: 72px !important;
+  padding: 12px 16px !important;
+  border-bottom: 1px solid var(--border-soft) !important;
+  background: var(--surface) !important;
+  text-align: left !important;
+}
+#root .settings-dialog .settings-layout {
+  grid-template-columns: 174px minmax(0, 1fr) !important;
+  gap: 0 !important;
+}
+#root .settings-dialog .settings-tabs {
+  gap: 0 !important;
+  padding: 12px 0 !important;
+  border-right: 1px solid var(--border-soft) !important;
+  background: transparent !important;
+}
+#root .settings-dialog .settings-tabs button {
+  min-height: 40px !important;
+  padding: 8px 16px !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  text-align: left !important;
+}
+#root .settings-dialog .settings-content {
+  padding: 0 !important;
+  align-items: stretch !important;
+  text-align: left !important;
+}
+#root .settings-dialog .startup-pane,
+#root .settings-dialog .migration-panel,
+#root .settings-dialog .browser-capture-panel,
+#root .settings-dialog .about-body {
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 24px !important;
+  text-align: left !important;
+}
+#root .settings-dialog .settings-section-heading,
+#root .settings-dialog .startup-card,
+#root .settings-dialog .migration-heading,
+#root .settings-dialog .migration-facts,
+#root .settings-dialog .migration-actions-grid,
+#root .settings-dialog .browser-capture-heading,
+#root .settings-dialog .browser-capture-state,
+#root .settings-dialog .pairing-card,
+#root .settings-dialog .about-overview-card,
+#root .settings-dialog .about-update-card { text-align: left !important; }
+@media (max-width: 720px) {
+  #root .settings-dialog .settings-layout { grid-template-columns: 1fr !important; }
+  #root .settings-dialog .settings-tabs {
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(112px, 1fr);
+    padding: 0 !important;
+    overflow-x: auto;
+    border-right: 0 !important;
+    border-bottom: 1px solid var(--border-soft) !important;
+  }
+}
+
+/* Nivo Suite 0.3.9 final lock: settings header, content grid and actions. */
+#root .settings-dialog > header > div { display: grid !important; align-content: center !important; gap: 4px !important; }
+#root .settings-dialog > header .eyebrow { margin: 0 !important; color: var(--muted-2) !important; font-size: 11px !important; font-weight: 400 !important; line-height: 1 !important; letter-spacing: .12em !important; }
+#root .settings-dialog > header h2 { margin: 0 !important; color: var(--text) !important; font-size: 16px !important; font-weight: 400 !important; line-height: 1.25 !important; }
+#root .settings-dialog > header .icon-button { width: 36px !important; min-width: 36px !important; height: 36px !important; min-height: 36px !important; padding: 0 !important; border: 0 !important; border-radius: 6px !important; background: transparent !important; }
+#root .settings-dialog .startup-pane,
+#root .settings-dialog .migration-panel,
+#root .settings-dialog .browser-capture-panel,
+#root .settings-dialog .about-body { width: 100% !important; max-width: none !important; margin: 0 !important; padding: 24px !important; box-sizing: border-box !important; text-align: left !important; }
+#root .settings-dialog .settings-section-heading { gap: 4px !important; margin: 0 !important; padding: 0 !important; }
+#root .settings-dialog .settings-section-heading strong,
+#root .settings-dialog .startup-card strong,
+#root .settings-dialog .about-update-card strong { font-size: 13px !important; font-weight: 400 !important; line-height: 1.45 !important; }
+#root .settings-dialog .settings-section-heading span,
+#root .settings-dialog .startup-card span,
+#root .settings-dialog .about-update-card span { font-size: 12px !important; font-weight: 400 !important; line-height: 1.55 !important; }
+#root .settings-dialog .startup-card,
+#root .settings-dialog .about-update-card { min-height: 76px !important; padding: 14px !important; }
+#root .settings-dialog button.primary-button,
+#root .settings-dialog button.secondary-button { min-height: 36px !important; padding: 0 16px !important; border-radius: 6px !important; font-size: 13px !important; font-weight: 400 !important; white-space: nowrap !important; }
+#root .settings-dialog-about .about-body { display: flex !important; flex-direction: column !important; gap: 24px !important; }
+#root .settings-dialog-about .about-overview-card { display: grid !important; grid-template-columns: 72px minmax(0, 1fr) !important; align-items: start !important; gap: 20px !important; padding: 0 0 24px !important; }
+#root .settings-dialog-about .about-overview-copy { min-width: 0 !important; display: grid !important; gap: 18px !important; }
+#root .settings-dialog-about .about-brand { display: flex !important; align-items: flex-start !important; justify-content: space-between !important; gap: 20px !important; }
+#root .settings-dialog-about .about-brand > div { min-width: 0 !important; }
+#root .settings-dialog-about .about-brand h3 { margin: 0 0 4px !important; font-size: 20px !important; font-weight: 400 !important; }
+#root .settings-dialog-about .about-brand p,
+#root .settings-dialog-about .about-version,
+#root .settings-dialog-about .about-description,
+#root .settings-dialog-about .about-capabilities span { font-size: 12px !important; font-weight: 400 !important; }
+#root .settings-dialog-about .about-version { flex: 0 0 auto !important; padding-top: 4px !important; color: var(--muted-2) !important; white-space: nowrap !important; }
+#root .settings-dialog-about .about-update-section { width: 100% !important; display: grid !important; gap: 12px !important; margin: 0 !important; }
+#root .settings-dialog-about .about-update-card { grid-template-columns: minmax(0, 1fr) auto !important; gap: 24px !important; }
+#root .settings-dialog-about .about-update-card .primary-button { min-width: 112px !important; }
+#root .settings-dialog-about .about-copyright { width: 100% !important; margin: auto 0 0 !important; padding-top: 16px !important; font-size: 11px !important; }
+@media (max-width: 720px) {
+  #root .settings-dialog-about .about-overview-card { grid-template-columns: 56px minmax(0, 1fr) !important; gap: 14px !important; }
+  #root .settings-dialog-about .about-update-card { grid-template-columns: 1fr !important; }
+  #root .settings-dialog-about .about-update-card .primary-button { justify-self: start !important; }
+}
+
+/* Nivo Suite 0.3.10: update copy baseline and solid-accent content contrast. */
+#root .settings-dialog-about .about-update-card {
+  padding-inline: 0 !important;
+}
+#root .settings-dialog-about .about-update-card > div,
+#root .settings-dialog-about .about-update-card > div > strong,
+#root .settings-dialog-about .about-update-card > div > span {
+  justify-self: start !important;
+  text-align: left !important;
+}
+#root button.primary,
+#root button.primary:hover:not(:disabled),
+#root button.primary:active:not(:disabled),
+#root button.primary:disabled,
+#root .settings-dialog button.primary-button,
+#root .settings-dialog button.primary-button:hover:not(:disabled),
+#root .settings-dialog button.primary-button:active:not(:disabled),
+#root .settings-dialog button.primary-button:disabled,
+#root .rules-footer .execute,
+#root .detail-buttons .primary {
+  color: #ffffff !important;
+}
+#root button.primary *,
+#root .settings-dialog button.primary-button *,
+#root .rules-footer .execute *,
+#root .detail-buttons .primary * {
+  color: #ffffff !important;
+}
+#root button.primary svg,
+#root button.primary svg *,
+#root .settings-dialog button.primary-button svg,
+#root .settings-dialog button.primary-button svg *,
+#root .rules-footer .execute svg,
+#root .rules-footer .execute svg *,
+#root .detail-buttons .primary svg,
+#root .detail-buttons .primary svg * {
+  color: #ffffff !important;
+  stroke: #ffffff !important;
+}
+
+/* Nivo Suite 0.3.11: opaque View-parity settings surfaces. */
+:root:not([data-theme="dark"]) #root .settings-dialog,
+:root[data-theme="light"] #root .settings-dialog {
+  --window: #e8edf2;
+  --workspace: #f3f6f8;
+  --surface-1: #fbfcfd;
+  --surface: var(--surface-1);
+  --glass-strong: var(--surface-1);
+}
+:root[data-theme="dark"] #root .settings-dialog {
+  --window: #0e141b;
+  --workspace: #121a23;
+  --surface-1: #18212b;
+  --surface: var(--surface-1);
+  --glass-strong: var(--surface-1);
+}
+#root .settings-dialog,
+#root .settings-dialog .settings-layout,
+#root .settings-dialog .settings-content,
+#root .settings-dialog .settings-pane {
+  background: var(--workspace) !important;
+  background-image: none !important;
+  opacity: 1 !important;
+  box-shadow: none;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+#root .settings-dialog {
+  border-color: var(--border) !important;
+  box-shadow: 0 16px 42px var(--shadow) !important;
+}
+#root .settings-dialog > header {
+  border-bottom-color: var(--border-soft) !important;
+  background: var(--surface-1) !important;
+  background-image: none !important;
+  opacity: 1 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* Nivo Suite 0.3.12: shared semantic component parity contract. */
+:root,
+:root[data-theme="light"],
+:root[data-theme="dark"] {
+  --suite-action-fill: #5069e5;
+  --suite-action-fill-hover: #455fd8;
+  --suite-action-fill-active: #3f57cb;
+  --suite-action-text: #ffffff;
+  --suite-action-height: 36px;
+  --suite-action-padding-inline: 16px;
+  --suite-action-gap: 7px;
+  --suite-action-icon-size: 15px;
+  --suite-action-radius: 6px;
+}
+#root .settings-dialog {
+  width: min(900px, calc(100vw - 64px)) !important;
+  height: min(720px, calc(100vh - 64px)) !important;
+  border-radius: 8px !important;
+}
+#root .settings-dialog > header {
+  min-height: 72px !important;
+  height: 72px !important;
+  padding: 12px 16px !important;
+  box-sizing: border-box !important;
+}
+#root .settings-dialog .settings-layout {
+  grid-template-columns: 174px minmax(0, 1fr) !important;
+}
+#root .settings-dialog .settings-tabs {
+  gap: 0 !important;
+  padding: 12px 0 !important;
+  border-right: 1px solid var(--border-soft) !important;
+  background: transparent !important;
+}
+#root .settings-dialog .settings-tabs button {
+  min-height: 40px !important;
+  padding: 8px 16px !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  color: var(--muted) !important;
+  background: transparent !important;
+  font-size: 13px !important;
+  font-weight: 400 !important;
+  text-align: left !important;
+  box-shadow: none !important;
+}
+#root .settings-dialog .settings-tabs button:hover:not(:disabled) {
+  color: var(--text) !important;
+  background: var(--surface-2) !important;
+}
+#root .settings-dialog .settings-tabs button.active {
+  color: var(--text) !important;
+  background: var(--suite-accent-soft) !important;
+  box-shadow: inset 2px 0 0 var(--suite-accent) !important;
+}
+#root button.primary,
+#root .settings-dialog button.primary-button,
+#root button.primary:hover:not(:disabled),
+#root .settings-dialog button.primary-button:hover:not(:disabled),
+#root button.primary:active:not(:disabled),
+#root .settings-dialog button.primary-button:active:not(:disabled) {
+  min-height: var(--suite-action-height) !important;
+  height: var(--suite-action-height) !important;
+  padding: 0 var(--suite-action-padding-inline) !important;
+  gap: var(--suite-action-gap) !important;
+  border: 1px solid var(--suite-action-fill) !important;
+  border-radius: var(--suite-action-radius) !important;
+  color: var(--suite-action-text) !important;
+  background: var(--suite-action-fill) !important;
+  font-size: 13px !important;
+  font-weight: 400 !important;
+  line-height: 1 !important;
+  box-shadow: none !important;
+}
+#root button.primary:hover:not(:disabled),
+#root .settings-dialog button.primary-button:hover:not(:disabled) {
+  border-color: var(--suite-action-fill-hover) !important;
+  background: var(--suite-action-fill-hover) !important;
+}
+#root button.primary:active:not(:disabled),
+#root .settings-dialog button.primary-button:active:not(:disabled) {
+  border-color: var(--suite-action-fill-active) !important;
+  background: var(--suite-action-fill-active) !important;
+}
+#root button.primary:disabled,
+#root .settings-dialog button.primary-button:disabled {
+  opacity: .48 !important;
+  color: var(--suite-action-text) !important;
+  border-color: var(--suite-action-fill) !important;
+  background: var(--suite-action-fill) !important;
+  box-shadow: none !important;
+}
+#root button.primary svg,
+#root .settings-dialog button.primary-button svg,
+#root button.primary .nivo-icon,
+#root .settings-dialog button.primary-button .nivo-icon {
+  width: var(--suite-action-icon-size) !important;
+  height: var(--suite-action-icon-size) !important;
+  flex: 0 0 var(--suite-action-icon-size) !important;
+  color: var(--suite-action-text) !important;
+  stroke: var(--suite-action-text) !important;
+}
+#root button.primary .nivo-icon,
+#root .settings-dialog button.primary-button .nivo-icon { background-color: var(--suite-action-text) !important; }
+#root .settings-dialog button.secondary-button {
+  min-height: var(--suite-action-height) !important;
+  height: var(--suite-action-height) !important;
+  padding: 0 var(--suite-action-padding-inline) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: var(--suite-action-radius) !important;
+  color: var(--text) !important;
+  background: var(--surface-2) !important;
+  font-size: 13px !important;
+  font-weight: 400 !important;
+  box-shadow: none !important;
+}
+#root .settings-dialog button.secondary-button:hover:not(:disabled) {
+  border-color: var(--suite-accent-border) !important;
+  background: var(--surface-3) !important;
+}
+#root .settings-dialog input:not([type="checkbox"]):not([type="radio"]),
+#root .settings-dialog select,
+#root .settings-dialog textarea {
+  min-height: 36px !important;
+  border-radius: 6px !important;
+  font-size: 13px !important;
+  font-weight: 400 !important;
+}
+#root .settings-dialog-ai .settings-section-heading span {
+  color: var(--text) !important;
+}
+#root .settings-dialog-about .about-update-card .primary-button {
+  width: 112px !important;
+  min-width: 112px !important;
+  justify-content: center !important;
+}
+@media (max-width: 720px) {
+  #root .settings-dialog { width: calc(100vw - 24px) !important; height: calc(100vh - 24px) !important; }
+  #root .settings-dialog .settings-layout { grid-template-columns: 1fr !important; }
+}
+
+/* Asset selection: reinforce state with shape, icon and surface, not color alone. */
+.asset-card .asset-visual {
+  transition: border-color 160ms ease, box-shadow 160ms ease, background-color 160ms ease;
+}
+.asset-card.selected .asset-visual {
+  border-color: var(--suite-accent) !important;
+  box-shadow:
+    inset 0 0 0 2px var(--suite-accent),
+    0 0 0 2px color-mix(in srgb, var(--suite-accent) 20%, transparent) !important;
+}
+.asset-card.selected .asset-visual::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  border: 2px solid var(--suite-accent);
+  border-radius: inherit;
+  pointer-events: none;
+}
+.asset-card.selected .asset-caption {
+  color: var(--text) !important;
+  background: var(--suite-accent-soft) !important;
+}
+.asset-card.selected .asset-caption > span {
+  color: var(--text) !important;
+  font-weight: 700;
+}
+.selection-badge {
+  position: absolute;
+  top: 7px;
+  left: 7px;
+  z-index: 7;
+  width: 24px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  border: 1px solid color-mix(in srgb, var(--suite-action-text) 72%, transparent);
+  border-radius: 6px;
+  color: var(--suite-action-text);
+  background: var(--suite-accent);
+  box-shadow: 0 2px 8px rgb(0 0 0 / 24%);
+  pointer-events: none;
+  animation: asset-selection-in 160ms ease-out;
+}
+.selection-badge svg { stroke: currentColor; }
+@keyframes asset-selection-in {
+  from { opacity: 0; transform: scale(.82); }
+  to { opacity: 1; transform: scale(1); }
+}
+.masonry-wrap[data-scrolling="true"] .selection-badge { animation: none; }
+@media (prefers-reduced-motion: reduce) {
+  .asset-card .asset-visual { transition: none; }
+  .selection-badge { animation: none; }
+}
+
+/* Asset organization: compact filters and metadata editing share the suite linework. */
+:root,
+:root[data-theme="light"] { --asset-rating: #d08a00; }
+:root[data-theme="dark"] { --asset-rating: #f4bd4a; }
+
+.asset-metadata-filters {
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  flex: 0 0 auto;
+  gap: 12px;
+  margin-left: 0;
+  padding: 0 2px 0 0;
+  border: 0;
+  color: var(--muted);
+  font-size: var(--suite-type-meta);
+}
+.asset-metadata-filters label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.asset-metadata-filters svg { flex: 0 0 auto; }
+.asset-metadata-filters select {
+  height: 30px;
+  min-width: 68px;
+  padding: 0 18px 0 2px;
+  border: 0 !important;
+  border-radius: 0 !important;
+  color: var(--text);
+  background-color: transparent !important;
+  box-shadow: none !important;
+  font: inherit;
+  outline: none;
+}
+.asset-metadata-filters label:first-child select { min-width: 94px; }
+.asset-metadata-filters .clear-library-filters {
+  height: 30px !important;
+  min-height: 30px !important;
+  padding-inline: 5px !important;
+  color: var(--muted) !important;
+}
+.asset-metadata-filters .clear-library-filters:not(:disabled):hover { color: var(--text) !important; }
+.asset-metadata-filters select:hover:not(:disabled) { color: var(--suite-accent); }
+.asset-metadata-filters select:focus-visible {
+  color: var(--suite-accent);
+  box-shadow: inset 0 -2px 0 var(--suite-accent) !important;
+}
+.asset-metadata-filters select:disabled { opacity: .55; }
+
+.library-board .pool-heading {
+  min-height: 42px;
+  flex-wrap: nowrap;
+  padding-bottom: 6px;
+  border-bottom: 0;
+}
+.library-board .pool-heading > div:first-child { flex: 0 0 auto; }
+.library-board .pool-heading > .library-flow-actions {
+  order: initial;
+  width: auto;
+  flex: 1 1 auto;
+  justify-content: flex-end;
+  margin-left: 10px;
+}
+.library-filter-row {
+  flex: 0 0 42px;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 0 6px;
+  border-bottom: 1px solid color-mix(in srgb, var(--accent-border) 22%, transparent);
+}
+.library-filter-row .asset-metadata-filters { flex: 0 0 auto; }
+.library-filter-row .pool-search {
+  width: min(320px, 34%);
+  min-width: 190px;
+  max-width: 320px;
+  flex: 0 1 320px;
+  margin-left: auto;
+}
+
+.asset-rating-badge {
+  position: absolute;
+  left: 7px;
+  bottom: 7px;
+  z-index: 6;
+  min-width: 26px;
+  height: 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 0 6px;
+  border: 1px solid color-mix(in srgb, var(--asset-rating) 36%, var(--border-soft));
+  border-radius: 6px;
+  color: var(--asset-rating);
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  box-shadow: 0 2px 7px rgb(0 0 0 / 14%);
+  font-size: 10px;
+  font-weight: 600;
+  pointer-events: none;
+}
+
+.asset-organization {
+  display: grid;
+  gap: 10px;
+  margin: 0 0 8px;
+  padding: 10px 0 12px;
+  border-top: 1px solid var(--border-soft);
+  border-bottom: 1px solid var(--border-soft);
+}
+.asset-rating-editor,
+.asset-tag-editor {
+  display: grid;
+  gap: 6px;
+}
+.asset-rating-editor > span,
+.asset-tag-editor > span {
+  color: var(--muted-2);
+  font-size: var(--suite-type-meta);
+}
+.asset-rating-editor > div {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+.asset-rating-editor button {
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  color: var(--muted-2);
+  background: transparent;
+}
+.asset-rating-editor button:hover { color: var(--asset-rating); background: var(--surface-2); }
+.asset-rating-editor button:focus-visible { outline: 2px solid var(--suite-focus); outline-offset: 1px; }
+.asset-rating-editor button.active { color: var(--asset-rating); }
+.asset-tag-input-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 6px;
+}
+.asset-tag-input-row input {
+  width: 100%;
+  min-width: 0;
+  height: 30px;
+  box-sizing: border-box;
+  padding: 0 8px;
+  border: 1px solid var(--border-soft);
+  border-radius: 6px;
+  color: var(--text);
+  background: var(--surface);
+  font-size: var(--suite-type-meta);
+  outline: none;
+}
+.asset-tag-input-row input:focus { border-color: var(--suite-accent); box-shadow: 0 0 0 2px var(--suite-focus); }
+.asset-tag-input-row > button {
+  height: 30px;
+  padding: 0 10px;
+  border: 1px solid var(--suite-accent-border);
+  border-radius: 6px;
+  color: var(--suite-accent);
+  background: var(--suite-accent-soft);
+  font-size: var(--suite-type-meta);
+}
+.asset-tag-input-row > button:disabled { opacity: .45; }
+.asset-tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.asset-tag-list > span {
+  max-width: 100%;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 3px 4px 3px 7px;
+  border-radius: 5px;
+  color: var(--text);
+  background: var(--surface-2);
+  font-size: var(--suite-type-meta);
+}
+.asset-tag-list > span > button {
+  width: 18px;
+  height: 18px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  color: var(--muted);
+  background: transparent;
+}
+.asset-tag-list > span > button:hover { color: var(--text); background: var(--surface-3); }
+.asset-tag-editor > small { color: var(--muted-2); font-size: var(--suite-type-meta); line-height: 1.45; }
+
+@media (max-width: 1260px) {
+  .asset-metadata-filters { gap: 8px; }
+  .asset-metadata-filters label > span { display: none; }
+  .asset-metadata-filters label:first-child select { min-width: 84px; }
+  .library-filter-row .pool-search {
+    width: min(260px, 32%);
+    min-width: 170px;
+    max-width: 260px;
+  }
+}
+
+/* Window safety: collapse the inspector track instead of reserving an invisible column. */
+.compact-inspector-scrim,
+.compact-detail-close { display: none; }
+
+@media (max-width: 1100px) {
+  .library-board {
+    grid-template-columns: 184px minmax(0, 1fr) !important;
+    gap: 12px !important;
+    padding: 8px 12px 8px 6px !important;
+  }
+
+  .library-board .asset-pool {
+    min-width: 0 !important;
+    border-right: 0 !important;
+  }
+
+  .library-board .pool-heading {
+    min-height: 52px !important;
+    gap: 7px !important;
+    margin-bottom: 4px !important;
+  }
+
+  .library-board .pool-heading > div:first-child {
+    flex: 0 1 auto;
+    max-width: 150px;
+  }
+
+  .library-board .pool-heading > div:first-child span {
+    max-width: 82px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .library-board .pool-search {
+    min-width: 170px;
+  }
+
+  .library-board .library-flow-actions {
+    width: auto;
+    flex: 1 1 auto;
+    justify-content: flex-end;
+    gap: 4px;
+  }
+  .library-board .library-flow-actions button { padding-inline: 8px; }
+
+  .compact-inspector-scrim {
+    position: fixed;
+    inset: var(--suite-titlebar-height) 0 38px 76px;
+    z-index: 80;
+    display: block;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: rgb(0 0 0 / 32%) !important;
+    box-shadow: none !important;
+  }
+
+  .library-board .detail-panel {
+    position: fixed !important;
+    top: var(--suite-titlebar-height) !important;
+    right: 0 !important;
+    bottom: 38px !important;
+    z-index: 81;
+    width: min(360px, calc(100vw - 96px)) !important;
+    height: auto !important;
+    max-height: none !important;
+    display: block !important;
+    padding: 12px !important;
+    border-left: 1px solid var(--border-soft) !important;
+    background: var(--window) !important;
+    box-shadow: -16px 0 36px rgb(0 0 0 / 18%) !important;
+    transform: translateX(105%);
+    transition: transform var(--suite-motion-default) var(--suite-ease);
+    pointer-events: none;
+  }
+  .library-board.has-selected-asset .detail-panel {
+    transform: translateX(0);
+    pointer-events: auto;
+  }
+  .library-board .detail-scroll-content {
+    padding-top: 30px;
+    padding-right: 5px;
+  }
+  .compact-detail-close {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    z-index: 82;
+    width: 28px !important;
+    min-width: 28px !important;
+    height: 28px !important;
+    min-height: 28px !important;
+    display: grid;
+    place-items: center;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 5px !important;
+    color: var(--muted);
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+  .compact-detail-close:hover { color: var(--text); background: var(--suite-accent-soft) !important; }
+  .compact-detail-close:focus-visible { outline: 2px solid var(--suite-focus); outline-offset: 1px; }
+}
+
+@media (max-height: 680px) {
+  .library-board { padding-top: 4px !important; padding-bottom: 4px !important; }
+  .library-board .pool-heading { min-height: 46px !important; }
+  .library-panel-foot { display: none !important; }
+  .status-strip { min-height: 34px !important; }
+  .library-board .detail-panel { bottom: 34px !important; }
+  .compact-inspector-scrim { bottom: 34px; }
+}
+
+@media (max-width: 980px) {
+  .library-board {
+    grid-template-columns: 176px minmax(0, 1fr) !important;
+    gap: 10px !important;
+  }
+  .library-board .pool-heading > div:first-child span { display: none; }
+  .library-board .library-flow-actions button { padding-inline: 6px; }
+  .library-board .detail-panel { width: min(340px, calc(100vw - 88px)) !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .library-board .detail-panel { transition: none !important; }
+}
+
+/* Compact inspector hierarchy based on the reference metadata panel. */
+.detail-panel .asset-basic-info {
+  margin: 0;
+  border-top: 1px solid var(--border-soft);
+  border-bottom: 1px solid var(--border-soft);
+}
+.detail-panel .asset-basic-info + .asset-basic-info { border-top: 0; }
+.detail-panel .asset-basic-info > summary {
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0 2px;
+  color: var(--text);
+  cursor: pointer;
+  list-style: none;
+  font-size: 12px;
+  font-weight: 600;
+  user-select: none;
+}
+.detail-panel .asset-basic-info > summary::-webkit-details-marker { display: none; }
+.detail-panel .asset-basic-info > summary svg {
+  flex: 0 0 auto;
+  color: var(--muted-2);
+  transition: transform var(--suite-motion-fast) ease;
+}
+.detail-panel .asset-basic-info:not([open]) > summary svg { transform: rotate(-90deg); }
+.detail-panel .asset-basic-info > dl {
+  display: grid !important;
+  gap: 0 !important;
+  margin: 0 0 8px !important;
+  padding: 0 !important;
+  border: 0 !important;
+}
+.detail-panel .asset-basic-info > dl > div {
+  min-height: 20px !important;
+  display: grid !important;
+  grid-template-columns: 74px minmax(0, 1fr) !important;
+  align-items: center !important;
+  padding: 0 2px !important;
+  border: 0 !important;
+  background: transparent !important;
+  font-size: 11px !important;
+  line-height: 1.35 !important;
+}
+.detail-panel .asset-basic-info dt {
+  color: var(--text) !important;
+  font-size: 11px !important;
+  font-weight: 500 !important;
+}
+.detail-panel .asset-basic-info dd {
+  margin: 0 !important;
+  overflow: hidden !important;
+  color: var(--text) !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.35 !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+}
+.asset-info-stars {
+  display: inline-flex;
+  align-items: center;
+  gap: 1px;
+  vertical-align: middle;
+}
+.asset-info-stars button {
+  width: 16px !important;
+  min-width: 16px !important;
+  height: 18px !important;
+  min-height: 18px !important;
+  display: grid;
+  place-items: center;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  color: var(--muted-2);
+  background: transparent !important;
+  box-shadow: none !important;
+  opacity: .58;
+}
+#root .asset-info-stars button:hover,
+#root .asset-info-stars button:focus-visible {
+  color: var(--asset-rating) !important;
+  background: transparent !important;
+  opacity: 1;
+}
+.asset-info-stars button:focus-visible { outline: 2px solid var(--suite-focus); outline-offset: 1px; }
+#root .asset-info-stars button.active,
+#root .asset-info-stars button.active:hover {
+  color: var(--asset-rating) !important;
+  opacity: 1;
+}
+#root .asset-info-stars button.active svg,
+#root .asset-info-stars button.active svg * {
+  color: var(--asset-rating) !important;
+  fill: currentColor !important;
+  stroke: currentColor !important;
+}
+.detail-panel .asset-technical-info > summary { color: var(--muted); }
+.asset-organization {
+  gap: 6px;
+  margin: 0;
+  padding: 9px 2px 10px;
+  border-top: 0;
+  border-bottom: 1px solid var(--border-soft);
+}
+.asset-tag-editor { gap: 5px; }
+.asset-tag-editor > span {
+  color: var(--text);
+  font-size: 11px;
+  font-weight: 500;
+}
+.asset-tag-input-row input,
+.asset-tag-input-row > button { height: 28px; }
+.asset-tag-input-row {
+  width: min(100%, 214px);
+  display: inline-flex;
+  grid-template-columns: none;
+  align-items: center;
+  justify-self: start;
+  gap: 6px;
+}
+.asset-tag-input-row input {
+  width: 168px;
+  flex: 0 1 168px;
+  padding-inline: 0;
+  border-width: 0 0 1px;
+  border-color: var(--border-soft);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.asset-tag-input-row input:focus {
+  border-color: var(--suite-accent);
+  box-shadow: none;
+}
+.asset-tag-input-row > button {
+  padding-inline: 2px;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+.asset-tag-input-row > button:hover:not(:disabled) { color: var(--suite-accent-hover); background: transparent; }
+.asset-tag-list { gap: 8px; }
+.asset-tag-list > span {
+  gap: 2px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  color: var(--muted);
+  background: transparent;
+}
+.asset-tag-list > span > button {
+  width: 16px !important;
+  min-width: 16px !important;
+  height: 16px !important;
+  min-height: 16px !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+.asset-tag-list > span > button:hover { color: var(--text); background: transparent !important; }

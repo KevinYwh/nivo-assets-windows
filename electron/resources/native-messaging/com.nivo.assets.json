@@ -1,0 +1,9 @@
+{
+  "name": "com.nivo.assets",
+  "description": "Nivo Assets browser collection bridge",
+  "path": "Nivo Assets Native Host.exe",
+  "type": "stdio",
+  "allowed_origins": [
+    "chrome-extension://flilpochanhekjfoclnbgdmnhdgcghbp/"
+  ]
+}

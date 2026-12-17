@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Nivo Assets 图片收藏</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header>
+      <div class="mark">N</div>
+      <div><strong>Nivo Assets</strong><span>浏览器图片收藏</span></div>
+    </header>
+
+    <main>
+      <div id="service-state" class="state checking" role="status">正在连接桌面端…</div>
+
+      <section id="repair-panel" hidden>
+        <p>Native Messaging Host 未注册或安装资源不完整。</p>
+        <p>请打开 Nivo Assets 的“设置 → 浏览器收藏”，点击“修复浏览器集成”。</p>
+      </section>
+
+      <section id="library-panel" hidden>
+        <label for="category">图片默认保存到</label>
+        <select id="category"></select>
+        <div class="tip">默认 Alt＋右键收藏；普通右键菜单中的「收藏图片到 Nivo Assets」也可以使用。</div>
+      </section>
+
+      <fieldset id="shortcut-panel">
+        <legend>鼠标右键快捷收藏</legend>
+        <label class="switch-row"><input id="shortcut-enabled" type="checkbox" checked disabled />快捷收藏已启用（常开）</label>
+        <div class="modifier-row">
+          <label><input id="shortcut-ctrl" type="checkbox" />Ctrl</label>
+          <label><input id="shortcut-alt" type="checkbox" />Alt</label>
+          <label><input id="shortcut-shift" type="checkbox" />Shift</label>
+          <span>+ 鼠标右键</span>
+        </div>
+        <p>快捷键独立保存在浏览器中，不受桌面端连接状态影响。</p>
+        <button id="shortcut-save-button" class="primary">保存快捷键组合</button>
+        <button id="shortcut-test-button" type="button">检查当前网页的快捷收藏</button>
+        <div id="shortcut-state" class="shortcut-state">正在读取快捷配置…</div>
+      </fieldset>
+
+      <div id="message" role="status"></div>
+    </main>
+    <script src="native-client.js"></script>
+    <script src="shortcut.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>

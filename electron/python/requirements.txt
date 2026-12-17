@@ -1,0 +1,7 @@
+pillow
+opencv-python
+psd-tools
+pywin32
+PyMuPDF
+pyinstaller
+openpyxl

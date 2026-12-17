@@ -1,0 +1,10 @@
+{
+  "name": "nivo-assets-browser-extension",
+  "version": "2.0.5",
+  "private": true,
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node test-shortcut.mjs && node test-background.mjs"
+  },
+  "license": "AGPL-3.0-only"
+}

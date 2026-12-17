@@ -1,0 +1,1067 @@
+/* Nivo Visual System v6.1 - macOS-inspired material approximation for Nivo Assets. */
+:root,
+:root[data-theme="light"] {
+  color-scheme: light;
+  --nivo-canvas: #e9eaed;
+  --nivo-workspace: #f1f2f4;
+  --nivo-surface-1: #fafafa;
+  --nivo-surface-2: #f0f1f3;
+  --nivo-surface-3: #e5e6e9;
+  --nivo-text-1: #1d1e21;
+  --nivo-text-2: #565960;
+  --nivo-text-3: #898d95;
+  --nivo-accent: #496b8c;
+  --nivo-accent-highlight: #3d5f80;
+  --nivo-accent-text: #ffffff;
+  --nivo-success: #56b987;
+  --nivo-warning: #d0a14c;
+  --nivo-danger: #d16c73;
+  --nivo-info: #5a9ee6;
+  --nivo-border: rgba(29, 30, 33, .14);
+  --nivo-border-soft: rgba(29, 30, 33, .075);
+  --nivo-focus: rgba(73, 107, 140, .18);
+  --nivo-shadow: rgba(24, 25, 28, .12);
+  --nivo-icon: #71757d;
+  --nivo-icon-active: #292b2f;
+  --nivo-waveform: #707782;
+  --nivo-control-tint: #69717c;
+  --nivo-material: rgba(250, 250, 251, .78);
+  --nivo-material-strong: rgba(250, 250, 251, .90);
+  --nivo-material-highlight: rgba(255, 255, 255, .72);
+  --nivo-elevation: 0 1px 1px rgba(255, 255, 255, .72) inset, 0 8px 30px rgba(24, 25, 28, .08);
+  --window: var(--nivo-canvas);
+  --surface: var(--nivo-surface-1);
+  --surface-soft: var(--nivo-surface-2);
+  --panel: var(--nivo-surface-2);
+  --text: var(--nivo-text-1);
+  --muted: var(--nivo-text-2);
+  --muted-2: var(--nivo-text-3);
+  --border: var(--nivo-border);
+  --border-soft: var(--nivo-border-soft);
+  --accent: var(--nivo-accent);
+  --accent-soft: rgba(73, 107, 140, .085);
+  --accent-border: rgba(73, 107, 140, .28);
+  --danger: var(--nivo-danger);
+  --danger-soft: rgba(209, 108, 115, .10);
+  --shadow: 0 8px 24px var(--nivo-shadow);
+  --control-height: 34px;
+  --control-height-compact: 30px;
+  --control-height-strong: 38px;
+  --control-radius: 9px;
+  --type-micro: 10px;
+  --type-caption: 11px;
+  --type-control: 12px;
+  --type-body: 13px;
+  --type-title: 14px;
+  --type-dialog-title: 15px;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --nivo-canvas: #0f1012;
+  --nivo-workspace: #141519;
+  --nivo-surface-1: #1a1b1f;
+  --nivo-surface-2: #222328;
+  --nivo-surface-3: #2b2d33;
+  --nivo-text-1: #f1f1f3;
+  --nivo-text-2: #a9abb1;
+  --nivo-text-3: #71747c;
+  --nivo-accent: #829db7;
+  --nivo-accent-highlight: #93adc5;
+  --nivo-accent-text: #101820;
+  --nivo-success: #56b987;
+  --nivo-warning: #d0a14c;
+  --nivo-danger: #d16c73;
+  --nivo-info: #5a9ee6;
+  --nivo-border: rgba(255, 255, 255, .13);
+  --nivo-border-soft: rgba(255, 255, 255, .065);
+  --nivo-focus: rgba(130, 157, 183, .18);
+  --nivo-shadow: rgba(0, 0, 0, .50);
+  --nivo-icon: #8b8e96;
+  --nivo-icon-active: #ededf0;
+  --nivo-waveform: #8b919a;
+  --nivo-control-tint: #858b94;
+  --nivo-material: rgba(28, 29, 33, .78);
+  --nivo-material-strong: rgba(28, 29, 33, .90);
+  --nivo-material-highlight: rgba(255, 255, 255, .07);
+  --nivo-elevation: 0 1px 0 rgba(255, 255, 255, .055) inset, 0 10px 34px rgba(0, 0, 0, .24);
+  --window: var(--nivo-canvas);
+  --surface: var(--nivo-surface-1);
+  --surface-soft: var(--nivo-surface-2);
+  --panel: var(--nivo-surface-2);
+  --text: var(--nivo-text-1);
+  --muted: var(--nivo-text-2);
+  --muted-2: var(--nivo-text-3);
+  --border: var(--nivo-border);
+  --border-soft: var(--nivo-border-soft);
+  --accent: var(--nivo-accent);
+  --accent-soft: rgba(130, 157, 183, .09);
+  --accent-border: rgba(130, 157, 183, .28);
+  --danger: var(--nivo-danger);
+  --danger-soft: rgba(209, 108, 115, .12);
+  --shadow: 0 8px 28px var(--nivo-shadow);
+}
+
+html,
+body,
+#root {
+  color: var(--nivo-text-1);
+  background: var(--nivo-canvas);
+}
+
+body,
+button,
+input,
+select,
+textarea {
+  font-family: "SF Pro Text", "SF Pro Display", "Segoe UI Variable Text", "Segoe UI", "Microsoft YaHei UI", sans-serif;
+}
+
+button,
+input,
+select,
+textarea {
+  font-size: var(--type-control) !important;
+  line-height: 1.35;
+}
+
+/* Dense desktop typography: reserve strong weight for true hierarchy only. */
+.app-shell {
+  font-size: var(--type-body);
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.app-shell small {
+  font-size: var(--type-caption) !important;
+  line-height: 1.4;
+}
+
+.app-shell strong,
+.app-shell b {
+  font-weight: 550;
+}
+
+.app-shell button,
+.app-shell select {
+  font-weight: 450 !important;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+  outline: 0 !important;
+  box-shadow: 0 0 0 1px var(--nivo-accent), 0 0 0 3px var(--nivo-focus) !important;
+}
+
+.nivo-icon {
+  display: inline-block;
+  flex: 0 0 auto;
+  color: inherit;
+  background-color: currentColor;
+  -webkit-mask-image: var(--nivo-icon-url);
+  mask-image: var(--nivo-icon-url);
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+}
+
+.app-shell svg {
+  stroke-width: 1.65;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.app-shell {
+  color: var(--nivo-text-1) !important;
+  background: var(--nivo-canvas) !important;
+}
+
+.ornament-layer,
+.app-body::before,
+.app-body::after,
+.nav-rail::before,
+.nav-rail::after,
+.workbench::before,
+.workbench::after,
+.library-board::before,
+.library-board::after,
+.naming-workspace::before,
+.naming-workspace::after,
+.language-workspace::before,
+.language-workspace::after,
+.library-control-panel::before,
+.library-control-panel::after,
+.library-board .asset-pool::before,
+.library-board .asset-pool::after,
+.library-board .detail-panel::before,
+.library-board .detail-panel::after {
+  content: none !important;
+  display: none !important;
+}
+
+.topbar {
+  position: relative !important;
+  z-index: 10;
+  height: 36px !important;
+  flex: 0 0 36px !important;
+  padding: 0 138px 0 10px !important;
+  border: 0 !important;
+  border-bottom: 1px solid var(--nivo-border-soft) !important;
+  background: var(--nivo-material-strong) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(1.18);
+  backdrop-filter: blur(22px) saturate(1.18);
+  box-shadow: inset 0 1px 0 var(--nivo-material-highlight) !important;
+}
+
+.topbar .brand {
+  gap: 8px;
+}
+
+.topbar .brand img {
+  width: 20px !important;
+  height: 20px !important;
+  border: 0 !important;
+  border-radius: 5px !important;
+  box-shadow: 0 1px 4px var(--nivo-shadow) !important;
+}
+
+.topbar .brand strong {
+  color: var(--nivo-text-1) !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  letter-spacing: .01em !important;
+  text-shadow: none !important;
+}
+
+.app-body {
+  min-height: 0;
+  display: grid !important;
+  grid-template-columns: 80px minmax(0, 1fr) !important;
+  gap: 0 !important;
+  padding: 0 !important;
+  background: var(--nivo-workspace) !important;
+}
+
+.nav-rail {
+  width: 80px !important;
+  min-width: 80px !important;
+  padding: 10px 8px 8px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  gap: 3px !important;
+  border: 0 !important;
+  border-right: 1px solid var(--nivo-border-soft) !important;
+  border-radius: 0 !important;
+  color: var(--nivo-icon) !important;
+  background: var(--nivo-material) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(1.14);
+  backdrop-filter: blur(24px) saturate(1.14);
+  box-shadow: inset -1px 0 0 var(--nivo-material-highlight) !important;
+}
+
+.nav-rail > button,
+.nav-rail .rail-tool {
+  position: relative;
+  width: 64px !important;
+  min-width: 64px !important;
+  height: 50px !important;
+  min-height: 50px !important;
+  padding: 5px 4px 4px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 4px !important;
+  border: 1px solid transparent !important;
+  border-radius: 10px !important;
+  color: var(--nivo-icon) !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  transition: color 140ms ease, background-color 140ms ease, border-color 140ms ease, box-shadow 140ms ease, transform 80ms ease !important;
+}
+
+.nav-rail > button > span:not(.nivo-icon),
+.nav-rail .rail-tool > span:not(.nivo-icon) {
+  display: block !important;
+  width: 100% !important;
+  overflow: hidden !important;
+  color: inherit !important;
+  font-size: var(--type-caption) !important;
+  font-weight: 450 !important;
+  line-height: 1.2 !important;
+  text-align: center !important;
+  text-overflow: clip !important;
+  white-space: nowrap !important;
+}
+
+.nav-rail > button:hover:not(:disabled),
+.nav-rail .rail-tool:hover:not(:disabled) {
+  color: var(--nivo-text-1) !important;
+  border-color: var(--nivo-border-soft) !important;
+  background: color-mix(in srgb, var(--nivo-surface-3) 58%, transparent) !important;
+}
+
+.nav-rail > button.active {
+  color: var(--nivo-accent) !important;
+  border-color: color-mix(in srgb, var(--nivo-accent) 22%, var(--nivo-border)) !important;
+  background: color-mix(in srgb, var(--nivo-accent) 7%, var(--nivo-surface-2)) !important;
+  box-shadow: inset 0 1px 0 var(--nivo-material-highlight), 0 5px 18px color-mix(in srgb, var(--nivo-accent) 5%, var(--nivo-shadow)) !important;
+}
+
+.nav-rail > button.active::before {
+  content: none !important;
+}
+
+.nav-rail .rail-divider {
+  width: 40px !important;
+  height: 1px !important;
+  margin: 7px auto 6px !important;
+  background: var(--nivo-border-soft) !important;
+}
+
+.nav-rail .rail-theme-cycle {
+  margin-top: auto !important;
+  height: 44px !important;
+  min-height: 44px !important;
+  padding: 5px 4px 4px !important;
+  color: var(--nivo-icon) !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.nav-rail .rail-theme-cycle:hover:not(:disabled) {
+  color: var(--nivo-text-1) !important;
+  background: var(--nivo-surface-2) !important;
+}
+
+.nav-rail .rail-settings {
+  margin-top: 4px !important;
+}
+
+.nav-rail .rail-meter {
+  width: 64px !important;
+  min-height: 35px !important;
+  margin-top: 3px !important;
+  padding: 6px 2px 1px !important;
+  border: 0 !important;
+  border-top: 1px solid var(--nivo-border-soft) !important;
+  border-radius: 0 !important;
+  color: var(--nivo-text-3) !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.nav-rail .rail-meter strong {
+  color: var(--nivo-text-2) !important;
+  font-size: var(--type-caption) !important;
+  font-weight: 500 !important;
+  font-variant-numeric: tabular-nums;
+}
+
+.nav-rail .rail-meter span {
+  font-size: var(--type-micro) !important;
+  letter-spacing: .02em !important;
+}
+
+.workbench {
+  min-width: 0 !important;
+  min-height: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: var(--nivo-workspace) !important;
+  box-shadow: none !important;
+}
+
+button,
+select {
+  min-height: 34px;
+  border: 1px solid var(--nivo-border) !important;
+  border-radius: 9px !important;
+  color: var(--nivo-text-2) !important;
+  background: var(--nivo-surface-2) !important;
+  box-shadow: inset 0 1px 0 var(--nivo-material-highlight), 0 1px 2px color-mix(in srgb, var(--nivo-shadow) 35%, transparent) !important;
+  transition: color 110ms ease, border-color 110ms ease, background-color 110ms ease, transform 80ms ease !important;
+}
+
+button:hover:not(:disabled),
+select:hover:not(:disabled) {
+  border-color: var(--nivo-border) !important;
+  color: var(--nivo-text-1) !important;
+  background: var(--nivo-surface-3) !important;
+  transform: none !important;
+}
+
+button:active:not(:disabled) {
+  transform: translateY(1px) !important;
+}
+
+button.primary {
+  border-color: var(--nivo-accent) !important;
+  color: var(--nivo-accent-text) !important;
+  background: var(--nivo-accent) !important;
+  font-weight: 500 !important;
+}
+
+button.primary:hover:not(:disabled) {
+  border-color: var(--nivo-accent-highlight) !important;
+  color: var(--nivo-accent-text) !important;
+  background: var(--nivo-accent-highlight) !important;
+}
+
+.icon-button,
+.icon-button.ghost {
+  color: var(--nivo-icon) !important;
+  box-shadow: none !important;
+  background: transparent !important;
+}
+
+.icon-button:hover:not(:disabled),
+.icon-button.ghost:hover:not(:disabled) {
+  border-color: transparent !important;
+  color: var(--nivo-text-1) !important;
+  background: var(--nivo-surface-3) !important;
+}
+
+input,
+textarea {
+  border-color: var(--nivo-border) !important;
+  border-radius: 9px !important;
+  color: var(--nivo-text-1) !important;
+  background: var(--nivo-surface-2) !important;
+  box-shadow: inset 0 1px 2px color-mix(in srgb, var(--nivo-shadow) 20%, transparent), 0 1px 0 var(--nivo-material-highlight) !important;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--nivo-text-3) !important;
+}
+
+input[type="range"] {
+  accent-color: var(--nivo-control-tint) !important;
+}
+
+.library-board {
+  min-width: 0 !important;
+  min-height: 0 !important;
+  display: grid !important;
+  grid-template-columns: 220px minmax(0, 1fr) 300px !important;
+  gap: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: var(--nivo-workspace) !important;
+  box-shadow: none !important;
+}
+
+.library-control-panel,
+.library-board .asset-pool,
+.library-board .detail-panel {
+  min-height: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: var(--nivo-surface-1) !important;
+  box-shadow: none !important;
+}
+
+.library-control-panel {
+  padding: 12px 10px 8px !important;
+  border-right: 1px solid var(--nivo-border-soft) !important;
+}
+
+.library-panel-section > span,
+.library-panel-section label,
+.auto-tag-settings > label,
+.naming-settings > label,
+.language-settings > label {
+  color: var(--nivo-text-3) !important;
+  font-size: var(--type-caption) !important;
+  font-weight: 500 !important;
+  letter-spacing: .04em !important;
+}
+
+.category-list {
+  gap: 2px !important;
+}
+
+.category-row {
+  min-height: 34px !important;
+  border: 1px solid transparent !important;
+  border-radius: 8px !important;
+  color: var(--nivo-text-2) !important;
+  font-weight: 400 !important;
+  font-size: var(--type-control) !important;
+  background: transparent !important;
+}
+
+.category-row:hover:not(:disabled) {
+  color: var(--nivo-text-1) !important;
+  background: var(--nivo-surface-2) !important;
+}
+
+.category-row.active {
+  color: var(--nivo-accent) !important;
+  font-weight: 500 !important;
+  border-color: color-mix(in srgb, var(--nivo-accent) 18%, transparent) !important;
+  background: color-mix(in srgb, var(--nivo-accent) 6%, var(--nivo-surface-2)) !important;
+  box-shadow: inset 2px 0 color-mix(in srgb, var(--nivo-accent) 72%, transparent), inset 0 1px 0 var(--nivo-material-highlight) !important;
+}
+
+.category-row small,
+.category-tree-toggle,
+.library-panel-foot,
+.library-panel-foot span {
+  color: var(--nivo-text-3) !important;
+}
+
+.library-board .asset-pool {
+  padding: 0 14px !important;
+  border-right: 1px solid var(--nivo-border-soft) !important;
+  background: var(--nivo-workspace) !important;
+}
+
+.library-board .pool-heading {
+  min-height: 54px !important;
+  padding: 9px 0 8px !important;
+  gap: 8px !important;
+  border-bottom: 1px solid var(--nivo-border-soft) !important;
+}
+
+.pool-heading strong {
+  color: var(--nivo-text-1) !important;
+  font-size: var(--type-title) !important;
+  font-weight: 600 !important;
+}
+
+.pool-heading span,
+.rules-header span,
+.section-title span {
+  color: var(--nivo-text-3) !important;
+  font-size: var(--type-caption) !important;
+}
+
+.searchbox {
+  height: 34px !important;
+  border: 1px solid var(--nivo-border) !important;
+  border-radius: 9px !important;
+  color: var(--nivo-icon) !important;
+  background: var(--nivo-surface-2) !important;
+  box-shadow: inset 0 1px 2px color-mix(in srgb, var(--nivo-shadow) 22%, transparent), 0 1px 0 var(--nivo-material-highlight) !important;
+}
+
+.searchbox:focus-within {
+  border-color: var(--nivo-accent) !important;
+  box-shadow: 0 0 0 2px var(--nivo-focus) !important;
+}
+
+.pool-format-filter {
+  min-height: 40px !important;
+  margin: 8px 0 !important;
+  padding: 3px !important;
+  gap: 2px !important;
+  border: 1px solid var(--nivo-border-soft) !important;
+  border-radius: 9px !important;
+  background: var(--nivo-surface-2) !important;
+  box-shadow: inset 0 1px 2px color-mix(in srgb, var(--nivo-shadow) 16%, transparent), 0 1px 0 var(--nivo-material-highlight) !important;
+}
+
+.pool-format-filter button {
+  min-height: 32px !important;
+  font-size: var(--type-control) !important;
+  border: 0 !important;
+  border-radius: 7px !important;
+  color: var(--nivo-text-2) !important;
+  font-weight: 400 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.pool-format-filter button.active {
+  color: var(--nivo-accent) !important;
+  font-weight: 500 !important;
+  background: color-mix(in srgb, var(--nivo-accent) 5%, var(--nivo-surface-1)) !important;
+  box-shadow: inset 0 -2px color-mix(in srgb, var(--nivo-accent) 74%, transparent), inset 0 1px 0 var(--nivo-material-highlight), 0 2px 7px color-mix(in srgb, var(--nivo-shadow) 50%, transparent) !important;
+}
+
+.pool-format-filter button small {
+  color: var(--nivo-text-3) !important;
+  font-size: var(--type-micro) !important;
+  background: transparent !important;
+}
+
+.library-board .masonry-wrap {
+  padding: 4px 2px 22px !important;
+}
+
+.asset-card {
+  border: 1px solid var(--nivo-border-soft) !important;
+  border-radius: 12px !important;
+  background: var(--nivo-surface-1) !important;
+  box-shadow: inset 0 1px 0 var(--nivo-material-highlight), 0 3px 11px color-mix(in srgb, var(--nivo-shadow) 58%, transparent) !important;
+  transition: border-color 140ms ease, background-color 140ms ease, box-shadow 140ms ease, transform 140ms ease !important;
+}
+
+.asset-card:hover {
+  border-color: var(--nivo-border) !important;
+  box-shadow: inset 0 1px 0 var(--nivo-material-highlight), 0 7px 22px color-mix(in srgb, var(--nivo-shadow) 68%, transparent) !important;
+  transform: translateY(-1px);
+}
+
+.asset-card.selected {
+  border-color: var(--nivo-accent) !important;
+  background: color-mix(in srgb, var(--nivo-surface-1) 95%, var(--nivo-accent)) !important;
+  box-shadow: inset 0 1px 0 var(--nivo-material-highlight), 0 0 0 2px var(--nivo-focus), 0 8px 24px color-mix(in srgb, var(--nivo-shadow) 65%, transparent) !important;
+}
+
+.asset-visual,
+.fallback-preview,
+.audio-preview {
+  background: var(--nivo-surface-2) !important;
+}
+
+.asset-caption {
+  height: 34px !important;
+  padding: 0 8px !important;
+  border-top: 1px solid var(--nivo-border-soft) !important;
+  color: var(--nivo-text-1) !important;
+  background: var(--nivo-surface-1) !important;
+}
+
+.asset-caption > span {
+  font-size: var(--type-control) !important;
+  font-weight: 400 !important;
+}
+
+.asset-caption small {
+  color: var(--nivo-text-3) !important;
+  font-size: var(--type-micro) !important;
+  background: var(--nivo-surface-2) !important;
+  font-weight: 500 !important;
+}
+
+.library-board .detail-panel {
+  padding: 12px !important;
+  border-left: 0 !important;
+}
+
+.detail-preview {
+  border: 1px solid var(--nivo-border-soft) !important;
+  border-radius: 12px !important;
+  background: var(--nivo-surface-2) !important;
+}
+
+.detail-panel h2 {
+  color: var(--nivo-text-1) !important;
+  font-size: var(--type-title) !important;
+  font-weight: 550 !important;
+}
+
+.detail-panel dl {
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+}
+
+.detail-panel dl div {
+  min-height: 32px !important;
+  border: 0 !important;
+  border-bottom: 1px solid var(--nivo-border-soft) !important;
+  background: transparent !important;
+}
+
+.detail-panel dt {
+  color: var(--nivo-text-3) !important;
+  font-size: var(--type-caption) !important;
+}
+
+.detail-panel dd {
+  font-size: var(--type-caption) !important;
+  color: var(--nivo-text-2) !important;
+}
+
+.detail-empty,
+.empty-state,
+.language-empty,
+.auto-tag-empty,
+.rules-empty {
+  color: var(--nivo-text-3) !important;
+  background: transparent !important;
+}
+
+.empty-state svg,
+.language-empty svg,
+.auto-tag-empty svg {
+  color: var(--nivo-icon) !important;
+  stroke-width: 1.65;
+}
+
+.empty-state strong,
+.language-empty strong,
+.auto-tag-empty strong {
+  color: var(--nivo-text-1) !important;
+  font-weight: 550 !important;
+}
+
+.fallback-preview span,
+.language-button span,
+.document-card strong,
+.rule-row strong,
+.auto-tag-steps strong,
+.auto-tag-dropzone strong,
+.auto-tag-file-copy strong {
+  font-weight: 500 !important;
+}
+
+.auto-tag-steps > div > span {
+  font-weight: 550 !important;
+}
+
+.auto-tag-summary span strong,
+.auto-tag-file-state b {
+  font-weight: 550 !important;
+}
+
+.status-strip {
+  min-height: 30px !important;
+  padding: 0 12px !important;
+  gap: 14px !important;
+  border: 0 !important;
+  border-top: 1px solid var(--nivo-border-soft) !important;
+  border-radius: 0 !important;
+  color: var(--nivo-text-3) !important;
+  background: var(--nivo-material-strong) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(1.14);
+  backdrop-filter: blur(20px) saturate(1.14);
+  box-shadow: inset 0 1px 0 var(--nivo-material-highlight) !important;
+}
+
+.status-strip span,
+.status-strip button {
+  color: var(--nivo-text-3) !important;
+  font-size: var(--type-caption) !important;
+}
+
+.status-strip button {
+  min-height: 24px !important;
+  height: 24px !important;
+  border: 0 !important;
+  background: transparent !important;
+}
+
+.drop-tray {
+  min-height: 50px !important;
+  margin: 0 !important;
+  padding: 7px 12px !important;
+  border: 0 !important;
+  border-top: 1px solid var(--nivo-border-soft) !important;
+  border-radius: 0 !important;
+  color: var(--nivo-text-2) !important;
+  background: var(--nivo-material-strong) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(1.12);
+  backdrop-filter: blur(18px) saturate(1.12);
+  box-shadow: inset 0 1px 0 var(--nivo-material-highlight) !important;
+}
+
+.drop-tray svg {
+  color: var(--nivo-icon-active) !important;
+  stroke-width: 1.65;
+}
+
+.naming-workspace,
+.language-workspace,
+.auto-tag-workspace {
+  grid-template-columns: 300px minmax(0, 1fr) !important;
+  gap: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: var(--nivo-workspace) !important;
+  box-shadow: none !important;
+}
+
+.naming-settings,
+.language-settings,
+.auto-tag-settings {
+  padding: 16px !important;
+  border: 0 !important;
+  border-right: 1px solid var(--nivo-border-soft) !important;
+  border-radius: 0 !important;
+  background: var(--nivo-surface-1) !important;
+  box-shadow: none !important;
+}
+
+.rules-panel,
+.language-content,
+.auto-tag-content {
+  padding: 16px !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: var(--nivo-workspace) !important;
+  box-shadow: none !important;
+}
+
+.section-title {
+  min-height: 38px;
+  margin: 0 0 12px !important;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--nivo-border-soft);
+  color: var(--nivo-icon-active);
+}
+
+.section-title strong,
+.rules-header strong {
+  color: var(--nivo-text-1) !important;
+  font-size: var(--type-title) !important;
+  font-weight: 600 !important;
+}
+
+.rules-header {
+  min-height: 42px !important;
+  padding-bottom: 10px !important;
+  border-bottom: 1px solid var(--nivo-border-soft) !important;
+}
+
+.segmented,
+.language-preset-overview,
+.auto-tag-output-picker {
+  border: 1px solid var(--nivo-border-soft) !important;
+  border-radius: 9px !important;
+  background: var(--nivo-surface-2) !important;
+  box-shadow: inset 0 1px 2px color-mix(in srgb, var(--nivo-shadow) 16%, transparent), 0 1px 0 var(--nivo-material-highlight) !important;
+}
+
+.segmented button.active,
+.language-button.active {
+  border-color: var(--nivo-accent) !important;
+  color: var(--nivo-icon-active) !important;
+  background: var(--accent-soft) !important;
+}
+
+.rule-row,
+.language-button,
+.document-card,
+.auto-tag-row,
+.auto-tag-steps > div,
+.language-results > section {
+  border: 1px solid var(--nivo-border-soft) !important;
+  border-radius: 9px !important;
+  color: var(--nivo-text-2) !important;
+  background: var(--nivo-surface-1) !important;
+  box-shadow: inset 0 1px 0 var(--nivo-material-highlight), 0 2px 8px color-mix(in srgb, var(--nivo-shadow) 25%, transparent) !important;
+}
+
+.scope-note {
+  border: 1px solid var(--nivo-border-soft) !important;
+  border-radius: 9px !important;
+  color: var(--nivo-text-2) !important;
+  background: var(--nivo-surface-2) !important;
+}
+
+.auto-tag-keyword {
+  border: 1px solid var(--nivo-border) !important;
+  border-radius: 9px !important;
+  color: var(--nivo-icon-active) !important;
+  background: var(--nivo-surface-2) !important;
+}
+
+.auto-tag-dropzone {
+  border: 1px dashed var(--nivo-accent) !important;
+  border-radius: 12px !important;
+  color: var(--nivo-icon-active) !important;
+  background: var(--accent-soft) !important;
+}
+
+.auto-tag-dropzone:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--nivo-accent) 15%, var(--nivo-workspace)) !important;
+}
+
+.auto-tag-file-preview {
+  border: 1px solid var(--nivo-border-soft) !important;
+  border-radius: 9px !important;
+  background: var(--nivo-surface-2) !important;
+}
+
+.auto-tag-row.success {
+  border-color: color-mix(in srgb, var(--nivo-success) 45%, var(--nivo-border)) !important;
+}
+
+.auto-tag-file-state b,
+.auto-tag-summary:not(.has-errors) strong {
+  color: var(--nivo-success) !important;
+}
+
+.auto-tag-summary {
+  border: 1px solid color-mix(in srgb, var(--nivo-success) 35%, var(--nivo-border)) !important;
+  border-radius: 9px !important;
+  background: color-mix(in srgb, var(--nivo-success) 8%, var(--nivo-surface-1)) !important;
+}
+
+.dialog-backdrop {
+  background: color-mix(in srgb, var(--nivo-canvas) 72%, transparent) !important;
+  backdrop-filter: blur(6px);
+}
+
+.app-dialog {
+  padding: 18px !important;
+  border: 1px solid var(--nivo-border) !important;
+  border-radius: 16px !important;
+  color: var(--nivo-text-1) !important;
+  background: var(--nivo-material-strong) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(1.16);
+  backdrop-filter: blur(28px) saturate(1.16);
+  box-shadow: inset 0 1px 0 var(--nivo-material-highlight), 0 24px 72px var(--nivo-shadow) !important;
+}
+
+.dialog-title {
+  padding-bottom: 12px !important;
+  border-bottom: 1px solid var(--nivo-border-soft) !important;
+}
+
+.dialog-title strong {
+  color: var(--nivo-text-1) !important;
+  font-size: var(--type-dialog-title) !important;
+  font-weight: 600 !important;
+}
+
+/* Readability floor for legacy dense views. Keep 10px for short technical
+   badges only; all descriptive text remains at 11px or above. */
+.panel-kicker,
+.inspector-flow span,
+.library-flow-actions > span,
+.pool-heading > .library-flow-actions span,
+.video-scrub-timecode,
+.audio-hover-timecode,
+.update-download-title small,
+.color-standard-badges small,
+.auto-tag-summary code {
+  font-size: var(--type-micro) !important;
+}
+
+.category-row.asset-drop-target em,
+.media-controls,
+.audio-waveform-error,
+.language-preset-list-item small,
+.color-spec-group h3,
+.color-spec-row span,
+.color-spec-row small,
+.color-preview-warning,
+.color-editor-section > header span,
+.cmyk-editor-row label > span,
+.color-editor-note,
+.color-detail-heading p,
+.auto-tag-file-copy small,
+.auto-tag-file-state small,
+.auto-tag-file-state b,
+.auto-tag-summary span {
+  font-size: var(--type-caption) !important;
+  line-height: 1.4;
+}
+
+.color-detail-heading > button,
+.standard-add-actions button,
+.auto-tag-file-copy strong {
+  font-size: var(--type-control) !important;
+}
+
+.color-spec-row {
+  min-height: 48px !important;
+}
+
+.color-spec-group h3 {
+  padding-top: 8px !important;
+  padding-bottom: 8px !important;
+}
+
+.standard-add-actions button {
+  min-height: 30px !important;
+  height: 30px !important;
+}
+
+.context-menu {
+  padding: 5px !important;
+  border: 1px solid var(--nivo-border) !important;
+  border-radius: 12px !important;
+  color: var(--nivo-text-2) !important;
+  background: var(--nivo-material-strong) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(1.16);
+  backdrop-filter: blur(24px) saturate(1.16);
+  box-shadow: inset 0 1px 0 var(--nivo-material-highlight), 0 16px 48px var(--nivo-shadow) !important;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  border: 2px solid transparent;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--nivo-text-3) 46%, transparent);
+  background-clip: padding-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in srgb, var(--nivo-text-2) 58%, transparent);
+  background-clip: padding-box;
+}
+
+@media (max-width: 1180px) {
+  .library-board {
+    grid-template-columns: 196px minmax(0, 1fr) 272px !important;
+  }
+
+  .naming-workspace,
+  .language-workspace,
+  .auto-tag-workspace {
+    grid-template-columns: 270px minmax(0, 1fr) !important;
+  }
+}
+
+@media (max-width: 900px) {
+  .library-board {
+    grid-template-columns: 184px minmax(0, 1fr) !important;
+  }
+
+  .library-board .detail-panel {
+    display: none !important;
+  }
+
+  .naming-workspace,
+  .language-workspace,
+  .auto-tag-workspace {
+    grid-template-columns: 250px minmax(0, 1fr) !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .topbar,
+  .nav-rail,
+  .status-strip,
+  .drop-tray,
+  .app-dialog,
+  .context-menu {
+    background: var(--nivo-surface-1) !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+}
