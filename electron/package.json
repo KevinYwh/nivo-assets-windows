@@ -1,6 +1,6 @@
 {
   "name": "nivo-assets-electron",
-  "version": "3.0.14",
+  "version": "3.0.15",
   "private": true,
   "type": "module",
   "main": "./out/main/index.js",

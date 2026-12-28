@@ -14,7 +14,7 @@ try {
       var item=parent.layers[i],r=null,c=item.typename==="LayerSet"?code(item.name):"",b=current,key=route+"/"+i;
       objects[key]=item;
       if(item.typename==="LayerSet")r=psRect(item);
-      if(r){b=board(item.id,item.name,r);boards.push(b);objects["board:"+b.id]=item;}
+      if(r){b=board(item.id,item.name,r);boards.push(b);objects["board:"+b.id]=key;}
       var text="";try{if(item.kind===LayerKind.TEXT)text=String(item.textItem.contents);}catch(_){}
       inventory.push([key,item.id,String(item.name),!!item.visible,text]);
       if(c){
@@ -78,18 +78,54 @@ try {
     if(isPS){
       oldDialogs=app.displayDialogs;app.displayDialogs=DialogModes.NO;
       // All visibility and crop changes are confined to a disposable duplicate.
-      copy=doc.duplicate("Nivo export temporary",false);
-      for(var bl=0;bl<boards.length;bl++)routeBoard(copy,boards[bl].id,boards[bl].id===chosen.id);
-      for(var l=0;l<languages.length;l++)if(languages[l].boardId===chosen.id&&languages[l].active){var target=routeFind(copy,languages[l].key);target.visible=languages[l].code===payload.language;}
+      var base=objects["board:"+chosen.id],r=chosen.rect,isolated=false;
+      // Only use PS Make Document from Layer when no external artwork can overlap.
+      if(doc.layers.length===boards.length){
+        try{
+          for(var j=0;j<boards.length;j++)if(!/^\/\d+$/.test(objects["board:"+boards[j].id]))throw new Error("nested");
+          var s=stringIDToTypeID,dsc=new ActionDescriptor(),dst=new ActionReference(),src=new ActionReference();
+          dst.putClass(s("document"));src.putIdentifier(s("layer"),chosen.id);
+          dsc.putReference(s("null"),dst);dsc.putReference(s("using"),src);
+          dsc.putString(s("name"),"Nivo board temporary");dsc.putInteger(s("version"),5);
+          executeAction(s("make"),dsc,DialogModes.NO);
+          if(app.activeDocument.id===doc.id)throw new Error("no copy");
+          copy=app.activeDocument;
+          var single=copy.layers[0],rect=psRect(single);
+          if(copy.layers.length!==1||single.name!==chosen.name||!rect||rect.join()!==r.join())throw new Error("layout");
+          single.visible=true;isolated=true;
+        }catch(unsupported){
+          if(copy)copy.close(SaveOptions.DONOTSAVECHANGES);
+          copy=null;app.activeDocument=doc;
+        }
+      }
+      if(!isolated){
+        copy=doc.duplicate("Nivo export temporary",false);
+        for(var bl=0;bl<boards.length;bl++)routeBoard(copy,boards[bl].id,boards[bl].id===chosen.id);
+      }
+      for(var l=0;l<languages.length;l++)if(languages[l].boardId===chosen.id&&languages[l].active){
+        var key=languages[l].key,target=routeFind(copy,isolated?"/0"+key.slice(base.length):key);
+        if(code(target.name)!==languages[l].code)throw new Error("副本语种结构不一致。");
+        target.visible=languages[l].code===payload.language;
+      }
       app.activeDocument=copy;
-      var r=chosen.rect;copy.crop([new UnitValue(r[0],"px"),new UnitValue(r[1],"px"),new UnitValue(r[2],"px"),new UnitValue(r[3],"px")]);
+      // A live artboard document can keep its full canvas after crop. Composite
+      // visible layers without flattening transparency before cropping in pixels.
+      var layered=copy;
+      copy=layered.duplicate("Nivo export composite",true);
+      layered.close(SaveOptions.DONOTSAVECHANGES);layered=null;
+      app.activeDocument=copy;
+      copy.crop([new UnitValue(r[0],"px"),new UnitValue(r[1],"px"),new UnitValue(r[2],"px"),new UnitValue(r[3],"px")]);
+      var cw=Math.round(copy.width.as("px")),ch=Math.round(copy.height.as("px"));
+      if(cw!==chosen.width||ch!==chosen.height)throw new Error("画板裁切异常："+chosen.name+" 得到 "+cw+"×"+ch+"，预期 "+chosen.width+"×"+chosen.height+"，画板坐标 "+r.join(","));
       if(copy.mode!==DocumentMode.RGB)copy.changeMode(ChangeMode.RGB);
       if(copy.bitsPerChannel!==BitsPerChannelType.EIGHT)copy.bitsPerChannel=BitsPerChannelType.EIGHT;
       copy.convertProfile("sRGB IEC61966-2.1",Intent.RELATIVECOLORIMETRIC,true,true);
       if(payload.format==="jpg"){
+        try{
         var matte=copy.artLayers.add();matte.name="Nivo white matte";var white=new SolidColor();white.rgb.red=255;white.rgb.green=255;white.rgb.blue=255;
         copy.selection.selectAll();copy.selection.fill(white);copy.selection.deselect();matte.move(copy,ElementPlacement.PLACEATEND);copy.flatten();
         var jpg=new JPEGSaveOptions();jpg.quality=12;jpg.embedColorProfile=true;copy.saveAs(new File(payload.path),jpg,true,Extension.LOWERCASE);
+        }catch(jpegError){throw new Error("PS_JPEG_FAILED: "+jpegError.message);}
       }else{var png=new PNGSaveOptions();copy.saveAs(new File(payload.path),png,true,Extension.LOWERCASE);}
     }else{
       oldLayer=doc.activeLayer;oldSelection=doc.selection;oldBoard=doc.artboards.getActiveArtboardIndex();oldDialogs=app.userInteractionLevel;app.userInteractionLevel=UserInteractionLevel.DONTDISPLAYALERTS;
@@ -102,6 +138,7 @@ try {
     }
   }catch(error){failure=error;}
   finally{
+    if(layered&&layered!==copy)try{layered.close(SaveOptions.DONOTSAVECHANGES);}catch(_){restoreErrors.push("分层副本关闭失败");}
     if(copy)try{copy.close(SaveOptions.DONOTSAVECHANGES);}catch(_){restoreErrors.push("临时文档关闭失败");}
     try{if(isPS){app.activeDocument=doc;if(oldDialogs!==null)app.displayDialogs=oldDialogs;}else{
       for(var sv=savedVisibility.length-1;sv>=0;sv--)try{savedVisibility[sv].item.visible=savedVisibility[sv].visible;}catch(_){restoreErrors.push("语种显示状态恢复失败");}
@@ -111,6 +148,10 @@ try {
   if(restoreErrors.length)throw new Error("RESTORE_FAILED: "+restoreErrors.join("；")+(failure?"；"+failure.message:""));
   if(failure)throw failure;
   if(!new File(payload.path).exists)throw new Error("Adobe 未生成有效的图片文件。");
-  return encoded({ok:true});
-  function routeBoard(root,id,visible){for(var key in objects)if(objects.hasOwnProperty(key)&&objects[key].id===id&&key.indexOf("board:")!==0){var b=routeFind(root,key);b.visible=visible;if(visible){var p=b.parent;while(p&&p!==root){p.visible=true;p=p.parent;}}return;}}
+  return encoded({ok:true,isolated:!!isolated});
+  function routeBoard(root,id,visible){
+    var b=routeFind(root,objects["board:"+id]);
+    b.visible=visible;
+    if(visible){var p=b.parent;while(p&&p!==root){p.visible=true;p=p.parent;}}
+  }
 }catch(error){return encoded({ok:false,message:String(error.message),line:error.line||0});}

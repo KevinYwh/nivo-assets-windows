@@ -114,6 +114,45 @@ class ExportTests(unittest.TestCase):
             self.assertNotIn(':', clean)
             self.assertFalse(clean.endswith('.'))
 
+    def test_ps_jpeg_keeps_native_bytes_and_falls_back_only_on_encode_error(self):
+        self.scan = be.scan({'app': 'PS'}, self.run)
+        for failure in ('', 'PS_JPEG_FAILED: save', 'RESTORE_FAILED: PS_JPEG_FAILED: save'):
+            plan = self.plan(format='jpg', languages=['EN'], scope='selected', boardIds=[0])
+            row = plan['items'][0]
+            calls = []
+            def render(app, operation, payload):
+                calls.append(payload['format'])
+                if failure and payload['format'] == 'jpg':
+                    raise RuntimeError(failure)
+                self.run(app, operation, payload)
+                self.native = Path(payload['path']).read_bytes()
+            params = {'planId': plan['planId'], 'index': 0}
+            if failure.startswith('RESTORE'):
+                with self.assertRaises(RuntimeError):
+                    be.export_item(params, render)
+                self.assertEqual(calls, ['jpg'])
+                continue
+            be.export_item(params, render)
+            path = Path(row['path'])
+            self.assertEqual(calls, ['jpg', 'png'] if failure else ['jpg'])
+            if not failure:
+                self.assertEqual(path.read_bytes(), self.native)
+            with Image.open(path) as image:
+                self.assertEqual(image.format, 'JPEG')
+            path.unlink()
+
+    def test_wrong_canvas_rejected_before_decode(self):
+        from unittest.mock import patch
+        self.scan = be.scan({'app': 'PS'}, self.run)
+        plan = self.plan(format='jpg')
+        with patch.object(be.Image, 'open') as opened:
+            image = opened.return_value.__enter__.return_value
+            image.size = (17860, 10720)
+            with self.assertRaisesRegex(ValueError, '原生导出尺寸异常'):
+                be.export_item({'planId': plan['planId'], 'index': 0}, self.run)
+            image.load.assert_not_called()
+        self.assertFalse(Path(plan['items'][0]['path']).exists())
+
     def test_jpg_srgb_and_png_transparency(self):
         for fmt in ('jpg', 'png'):
             plan = self.plan(format=fmt)

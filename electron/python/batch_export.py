@@ -163,26 +163,35 @@ def export_item(params, run):
             raise ValueError('目标图片已存在或预检后被修改，请重新确认覆盖。')
     target.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix='.nivo-export-', dir=target.parent) as temp:
-        # PS artboard flattening can expand the canvas. Render losslessly first,
-        # then composite white + encode JPEG locally without altering geometry.
-        native_format = 'png' if source['app'] == 'PS' else plan['format']
+        native_format = plan['format']
         raw = Path(temp) / ('image.' + native_format)
-        run(source['app'], 'export', {'app': source['app'], 'tokens': source['tokens'], 'expected': source['data'], 'boardId': item['boardId'], 'language': item['language'], 'format': native_format, 'path': str(raw)})
+        payload = {'app': source['app'], 'tokens': source['tokens'], 'expected': source['data'], 'boardId': item['boardId'], 'language': item['language'], 'format': native_format, 'path': str(raw)}
+        try:
+            run(source['app'], 'export', payload)
+        except RuntimeError as error:
+            if source['app'] != 'PS' or native_format != 'jpg' or 'PS_JPEG_FAILED:' not in str(error) or 'RESTORE_FAILED' in str(error):
+                raise
+            raw = Path(temp) / 'image.png'
+            run('PS', 'export', dict(payload, format='png', path=str(raw)))
         with Image.open(raw) as image:
-            image.load()
             expected = (item['width'], item['height'])
             if image.size != expected:
                 raise ValueError(f'原生导出尺寸异常：{image.size}，预期 {expected}；旧图片未覆盖。')
+            image.load()
             profile = image.info.get('icc_profile')
             # Illustrator embeds its actual document profile; convert locally, not by changing the AI document.
             srgb = ImageCms.ImageCmsProfile(ImageCms.createProfile('sRGB'))
-            if profile:
+            # Preserve Photoshop's encoded sRGB JPEG without a second lossy pass.
+            native_jpeg = source['app'] == 'PS' and plan['format'] == 'jpg' and raw.suffix == '.jpg'
+            if native_jpeg and (image.format != 'JPEG' or image.mode != 'RGB'):
+                raise ValueError('Photoshop 未返回 RGB JPEG，旧图片未覆盖。')
+            if profile and not native_jpeg:
                 alpha = image.getchannel('A') if 'A' in image.getbands() else None
                 color_image = image if image.mode in ('RGB', 'CMYK', 'LAB', 'L') else image.convert('RGB')
                 image = ImageCms.profileToProfile(color_image, ImageCms.ImageCmsProfile(io.BytesIO(profile)), srgb, outputMode='RGB')
                 if alpha is not None:
                     image.putalpha(alpha)
-            if plan['format'] == 'jpg':
+            if plan['format'] == 'jpg' and not native_jpeg:
                 if 'A' in image.getbands():
                     matte = Image.new('RGB', image.size, 'white')
                     matte.paste(image, mask=image.getchannel('A'))
@@ -190,7 +199,7 @@ def export_item(params, run):
                 else:
                     image = image.convert('RGB')
                 image.save(raw, format='JPEG', quality=95, subsampling=0, icc_profile=srgb.tobytes())
-            else:
+            elif not native_jpeg:
                 image.save(raw, icc_profile=srgb.tobytes())
         if item['tagKeywords']:
             try:
